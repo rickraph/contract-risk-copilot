@@ -5,3 +5,4 @@ data/raw/
 models/
 *.gguf
 .env
+data/processed/
