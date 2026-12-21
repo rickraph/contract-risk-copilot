@@ -6,3 +6,5 @@ models/
 *.gguf
 .env
 data/processed/
+tools/
+logs/
