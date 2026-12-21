@@ -1,0 +1,260 @@
+{
+  "examples": 1213,
+  "json_valid": 0.9859851607584501,
+  "precision": 0.5003371544167229,
+  "recall": 0.5471976401179941,
+  "f1": 0.5227192673476576,
+  "tp": 742,
+  "fp": 741,
+  "fn": 614,
+  "empty_correct": 0.8146611341632088,
+  "grounded": 0.9851652056641942,
+  "per_type": {
+    "Agreement Date": [
+      23,
+      6,
+      28
+    ],
+    "Document Name": [
+      31,
+      10,
+      21
+    ],
+    "Parties": [
+      160,
+      130,
+      98
+    ],
+    "Expiration Date": [
+      39,
+      31,
+      21
+    ],
+    "Insurance": [
+      51,
+      34,
+      29
+    ],
+    "Non-Compete": [
+      11,
+      45,
+      14
+    ],
+    "Cap On Liability": [
+      38,
+      35,
+      29
+    ],
+    "Governing Law": [
+      53,
+      11,
+      2
+    ],
+    "Effective Date": [
+      31,
+      33,
+      24
+    ],
+    "Ip Ownership Assignment": [
+      12,
+      26,
+      8
+    ],
+    "Affiliate License-Licensee": [
+      2,
+      1,
+      10
+    ],
+    "Irrevocable Or Perpetual License": [
+      15,
+      4,
+      3
+    ],
+    "License Grant": [
+      36,
+      32,
+      19
+    ],
+    "Covenant Not To Sue": [
+      3,
+      14,
+      4
+    ],
+    "Non-Transferable License": [
+      17,
+      4,
+      17
+    ],
+    "Anti-Assignment": [
+      54,
+      29,
+      14
+    ],
+    "Change Of Control": [
+      6,
+      19,
+      18
+    ],
+    "Termination For Convenience": [
+      12,
+      15,
+      16
+    ],
+    "Exclusivity": [
+      17,
+      10,
+      24
+    ],
+    "Liquidated Damages": [
+      1,
+      4,
+      7
+    ],
+    "Revenue/Profit Sharing": [
+      19,
+      39,
+      11
+    ],
+    "Royalty Term": [
+      0,
+      1,
+      0
+    ],
+    "Regulatory Exclusivity": [
+      0,
+      1,
+      0
+    ],
+    "No-Solicit Of Customers": [
+      0,
+      1,
+      9
+    ],
+    "Post-Termination Services": [
+      7,
+      21,
+      30
+    ],
+    "Competitive Restriction Exception": [
+      0,
+      7,
+      12
+    ],
+    "Minimum Commitment": [
+      13,
+      26,
+      28
+    ],
+    "Audit Rights": [
+      42,
+      38,
+      24
+    ],
+    "Renewal Term": [
+      15,
+      11,
+      7
+    ],
+    "Notice Period To Terminate Renewal": [
+      7,
+      6,
+      9
+    ],
+    "Uncapped Liability": [
+      0,
+      3,
+      19
+    ],
+    "No-Solicit Of Employees": [
+      2,
+      0,
+      9
+    ],
+    "Third Party Beneficiary": [
+      0,
+      5,
+      2
+    ],
+    "Rofr/Rofo/Rofn": [
+      12,
+      21,
+      17
+    ],
+    "Warranty Duration": [
+      7,
+      18,
+      9
+    ],
+    "Joint Ip Ownership": [
+      2,
+      4,
+      2
+    ],
+    "Price Restrictions": [
+      0,
+      6,
+      2
+    ],
+    "Most Favored Nation": [
+      0,
+      3,
+      1
+    ],
+    "Source Code Escrow": [
+      0,
+      0,
+      5
+    ],
+    "Volume Restriction": [
+      2,
+      21,
+      9
+    ],
+    "Non-Disparagement": [
+      2,
+      4,
+      2
+    ],
+    "Non-Solicit Of Customers": [
+      0,
+      1,
+      0
+    ],
+    "Affiliate License-Licensor": [
+      0,
+      0,
+      1
+    ],
+    "Escrow Agreement": [
+      0,
+      7,
+      0
+    ],
+    "Non-Solicitation": [
+      0,
+      1,
+      0
+    ],
+    "Covenant Not To Compete": [
+      0,
+      1,
+      0
+    ],
+    "Termination": [
+      0,
+      1,
+      0
+    ],
+    "Best Efforts": [
+      0,
+      1,
+      0
+    ]
+  },
+  "name": "test-served-q8-lora",
+  "backend": "server",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": null,
+  "split": "test",
+  "seconds_per_example": 1.3208528237213109
+}
