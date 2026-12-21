@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contract-Risk Copilot</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1d1d1f; }
+  h1 { font-size: 1.5rem; margin-bottom: .2rem; }
+  .muted { color: #666; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: .8rem 1rem; margin: .6rem 0; }
+  .high { border-left: 5px solid #c62828; }
+  .medium { border-left: 5px solid #ef8f00; }
+  .tag { font-size: .75rem; font-weight: 600; text-transform: uppercase; padding: .1rem .4rem; border-radius: 4px; }
+  .tag.high { background: #fde8e8; color: #c62828; border: 0; }
+  .tag.medium { background: #fff3e0; color: #a35f00; border: 0; }
+  blockquote { margin: .4rem 0; padding-left: .8rem; border-left: 3px solid #ccc; color: #333; }
+  button { padding: .4rem 1rem; }
+  input[type=text] { width: 70%; padding: .4rem; }
+</style>
+</head>
+<body>
+<h1>Contract-Risk Copilot</h1>
+<p class="muted">Runs on a self-hosted fine-tuned model. Nothing leaves this machine.</p>
+
+<form id="up"><input type="file" name="file" accept=".pdf,.txt" required> <button>Analyze</button></form>
+<p id="status" class="muted"></p>
+<div id="flags"></div>
+
+<div id="qa" hidden>
+  <h2>Ask about this contract</h2>
+  <form id="ask"><input type="text" id="q" placeholder="e.g. Can either party terminate early?" required> <button>Ask</button></form>
+  <div id="answer"></div>
+</div>
+
+<script>
+let docId = null;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.getElementById('up').onsubmit = async e => {
+  e.preventDefault();
+  const status = document.getElementById('status');
+  status.textContent = 'Analyzing… (about a few seconds per page)';
+  const r = await fetch('/analyze', { method: 'POST', body: new FormData(e.target) });
+  if (!r.ok) { status.textContent = 'Error: ' + (await r.text()); return; }
+  const rep = await r.json();
+  docId = rep.doc_id;
+  status.textContent = `${rep.high_risk} high-risk flags, ${rep.needs_review} sent for human review, ` +
+                       `${rep.stats.clauses} clauses from ${rep.stats.chunks} chunks.`;
+  document.getElementById('flags').innerHTML = rep.risk_flags.map(f => `
+    <div class="card ${f.level}">
+      <span class="tag ${f.level}">${f.level}</span> <b>${esc(f.category)}</b>${f.needs_review ? ' · needs review' : ''}
+      <div>${esc(f.reason)}</div>
+      ${f.evidence.map(ev => `<blockquote>${esc(ev.text)} <span class="muted">[p. ${ev.page ?? '?'}${ev.verified ? '' : ', unverified'}]</span></blockquote>`).join('')}
+    </div>`).join('');
+  document.getElementById('qa').hidden = false;
+};
+
+document.getElementById('ask').onsubmit = async e => {
+  e.preventDefault();
+  const out = document.getElementById('answer');
+  out.textContent = 'Thinking…';
+  const r = await fetch('/ask', { method: 'POST', headers: {'Content-Type': 'application/json'},
+                                  body: JSON.stringify({ doc_id: docId, question: document.getElementById('q').value }) });
+  const a = await r.json();
+  out.innerHTML = `<div class="card"><p>${esc(a.answer)}</p>` +
+    a.sources.map(s => `<blockquote class="muted">p. ${s.page}: ${esc(s.text.slice(0, 300))}…</blockquote>`).join('') + '</div>';
+};
+</script>
+</body>
+</html>

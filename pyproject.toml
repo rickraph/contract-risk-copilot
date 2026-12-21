@@ -1,0 +1,12 @@
+[project]
+name = "contract-risk-copilot"
+version = "0.1.0"
+description = "Self-hosted contract clause extraction: QLoRA fine-tune on CUAD, llama.cpp serving, hybrid RAG, eval-gated CI"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["copilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
