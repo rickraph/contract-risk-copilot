@@ -1,0 +1,205 @@
+{
+  "examples": 200,
+  "json_valid": 0.98,
+  "precision": 0.5473251028806584,
+  "recall": 0.5450819672131147,
+  "f1": 0.5462012320328542,
+  "tp": 133,
+  "fp": 110,
+  "fn": 111,
+  "empty_correct": 0.8348623853211009,
+  "grounded": 0.9753086419753086,
+  "per_type": {
+    "Agreement Date": [
+      6,
+      0,
+      2
+    ],
+    "Non-Compete": [
+      4,
+      9,
+      1
+    ],
+    "Effective Date": [
+      5,
+      5,
+      1
+    ],
+    "Renewal Term": [
+      5,
+      1,
+      3
+    ],
+    "Expiration Date": [
+      7,
+      6,
+      3
+    ],
+    "Termination For Convenience": [
+      7,
+      7,
+      3
+    ],
+    "Notice Period To Terminate Renewal": [
+      1,
+      7,
+      0
+    ],
+    "Ip Ownership Assignment": [
+      1,
+      4,
+      4
+    ],
+    "License Grant": [
+      11,
+      8,
+      7
+    ],
+    "Non-Transferable License": [
+      4,
+      2,
+      8
+    ],
+    "Warranty Duration": [
+      2,
+      1,
+      3
+    ],
+    "Governing Law": [
+      8,
+      2,
+      1
+    ],
+    "Uncapped Liability": [
+      0,
+      2,
+      3
+    ],
+    "Cap On Liability": [
+      6,
+      6,
+      1
+    ],
+    "Insurance": [
+      0,
+      8,
+      2
+    ],
+    "Document Name": [
+      5,
+      2,
+      1
+    ],
+    "Parties": [
+      28,
+      12,
+      18
+    ],
+    "Anti-Assignment": [
+      7,
+      3,
+      9
+    ],
+    "Covenant Not To Sue": [
+      0,
+      1,
+      2
+    ],
+    "Exclusivity": [
+      5,
+      2,
+      6
+    ],
+    "Minimum Commitment": [
+      5,
+      3,
+      5
+    ],
+    "Revenue/Profit Sharing": [
+      2,
+      3,
+      1
+    ],
+    "Change Of Control": [
+      0,
+      0,
+      1
+    ],
+    "Liquidated Damages": [
+      0,
+      1,
+      0
+    ],
+    "Volume Restriction": [
+      3,
+      4,
+      1
+    ],
+    "Rofr/Rofo/Rofn": [
+      0,
+      0,
+      4
+    ],
+    "Post-Termination Services": [
+      2,
+      2,
+      7
+    ],
+    "Audit Rights": [
+      3,
+      4,
+      3
+    ],
+    "Joint Ip Ownership": [
+      1,
+      1,
+      0
+    ],
+    "Affiliate License-Licensee": [
+      2,
+      0,
+      5
+    ],
+    "Affiliate License-Licensor": [
+      0,
+      0,
+      1
+    ],
+    "Non-Disparagement": [
+      0,
+      3,
+      0
+    ],
+    "Competitive Restriction Exception": [
+      0,
+      0,
+      2
+    ],
+    "Irrevocable Or Perpetual License": [
+      1,
+      1,
+      2
+    ],
+    "Unlimited/All-You-Can-Eat-License": [
+      1,
+      0,
+      0
+    ],
+    "Most Favored Nation": [
+      1,
+      0,
+      0
+    ],
+    "Third Party Beneficiary": [
+      0,
+      0,
+      1
+    ]
+  },
+  "name": "finetuned",
+  "backend": "hf",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": "models/qwen3-1.7b-cuad-lora",
+  "split": "val",
+  "seconds_per_example": 2.615202989578247
+}
