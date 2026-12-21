@@ -35,13 +35,18 @@ def extraction_messages(excerpt: str) -> list[dict]:
 
 
 QA_SYSTEM = (
-    "You answer questions about a contract using ONLY the numbered excerpts provided. "
-    "Cite every claim with the excerpt's page, like [p. 4]. "
-    "If the excerpts do not contain the answer, say you could not find it in the contract."
+    "You answer questions about a contract using ONLY the excerpts provided. Rules:\n"
+    "1. Use only facts written in the excerpts. Never guess or fill in missing details.\n"
+    "2. Use names exactly as written. When the contract defines a role in quotes, such as "
+    'Acme Inc. (\u201cLicensor\u201d), give the name together with the role: Acme Inc. (Licensor).\n'
+    "3. Cite each fact with the page of its excerpt, like [p. 4].\n"
+    "4. If the excerpts do not contain the answer, or only part of it, say what is missing: "
+    "\"The retrieved text does not state ...\". Do not answer from general knowledge.\n"
+    "Keep the answer short."
 )
 
 
 def qa_messages(question: str, passages: list[dict]) -> list[dict]:
-    context = "\n\n".join(f"[{i + 1}] (p. {p['page']})\n{p['text']}" for i, p in enumerate(passages))
+    context = "\n\n".join(f"Excerpt {i + 1} (page {p['page']}):\n{p['text']}" for i, p in enumerate(passages))
     return [{"role": "system", "content": QA_SYSTEM},
             {"role": "user", "content": f"Excerpts:\n{context}\n\nQuestion: {question}"}]

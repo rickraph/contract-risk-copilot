@@ -7,7 +7,6 @@ import re
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from .chunking import chunk_bounds
 from .pdf import Document
 
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
@@ -97,13 +96,81 @@ def make_store():
     return MemoryStore()
 
 
+# ---------------- passages ----------------
+# Q&A passages are built from whole sentences, so a sentence such as
+# 'entered into by A ("Licensor") and B ("Licensee")' is never cut in half.
+# (Clause extraction keeps its own 3,000-char chunks in chunking.py, to match training.)
+SENTENCE_END = re.compile(r'(?<=[.;:!?])["\u201d)]?\s+(?=["\u201c(]?[A-Z0-9])|\n+')
+
+
+def sentence_spans(text: str) -> list[tuple[int, int]]:
+    """(start, end) of each sentence or paragraph line, whitespace between them excluded."""
+    spans, start = [], 0
+    for m in SENTENCE_END.finditer(text):
+        if text[start:m.start()].strip():
+            spans.append((start, m.start()))
+        start = m.end()
+    if text[start:].strip():
+        spans.append((start, len(text.rstrip())))
+    return spans
+
+
+MIN_SENTENCE = 80     # shorter pieces ("11.3.", "Liability Cap.") are headings: keep them with what follows
+
+
+def _attach_headings(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Merge each short piece into the sentence after it, so a heading never stands alone."""
+    out, pending = [], None
+    for s, e in spans:
+        s = pending if pending is not None else s
+        if e - s < MIN_SENTENCE:
+            pending = s
+            continue
+        out.append((s, e))
+        pending = None
+    if pending is not None:                    # short text at the very end joins the last sentence
+        if out:
+            out[-1] = (out[-1][0], spans[-1][1])
+        else:
+            out.append((pending, spans[-1][1]))
+    return out
+
+
+def _split_long(text: str, start: int, end: int, size: int) -> list[tuple[int, int]]:
+    """Cut one over-long sentence at word boundaries."""
+    out = []
+    while end - start > size:
+        cut = text.rfind(" ", start + size // 2, start + size)
+        cut = cut if cut != -1 else start + size
+        out.append((start, cut))
+        start = cut + 1
+    out.append((start, end))
+    return out
+
+
+def passage_bounds(text: str, size: int = 1000, overlap: int = 200) -> list[tuple[int, int]]:
+    """Pack whole sentences into passages of at most ~`size` chars. Each passage repeats the
+    last sentence(s) of the previous one, up to `overlap` chars, so context carries over."""
+    sents = [piece for s, e in _attach_headings(sentence_spans(text)) for piece in _split_long(text, s, e, size)]
+    bounds, i = [], 0
+    while i < len(sents):
+        j = i
+        while j + 1 < len(sents) and sents[j + 1][1] - sents[i][0] <= size:
+            j += 1
+        bounds.append((sents[i][0], sents[j][1]))
+        if j + 1 >= len(sents):
+            break
+        # next passage starts at the earliest sentence (after i) that ends this one within `overlap` chars
+        i = next((k for k in range(i + 1, j + 1) if sents[j][1] - sents[k][0] <= overlap), j + 1)
+    return bounds
+
+
 # ---------------- index ----------------
 class ContractIndex:
     def __init__(self, doc_id: str, doc: Document, store, size: int = 1000, overlap: int = 200):
         self.doc_id = doc_id
         self.passages = [{"text": doc.text[s:e], "page": doc.page_of(s)}
-                         for s, e in chunk_bounds(doc.text, size=size, overlap=overlap)
-                         if doc.text[s:e].strip()]
+                         for s, e in passage_bounds(doc.text, size=size, overlap=overlap)]
         self.store = store
         self.bm25 = BM25Okapi([_tokens(p["text"]) for p in self.passages])
         store.add(doc_id, self.passages, embed([p["text"] for p in self.passages]))
@@ -122,4 +189,9 @@ class ContractIndex:
         if rerank and top:
             scores = _reranker().predict([(question, self.passages[i]["text"]) for i in top])
             top = [i for _, i in sorted(zip(scores, top), reverse=True)]
-        return [self.passages[i] for i in top[:k]]
+        # The opening passage names the parties, the date and the document, but rarely uses the
+        # words people ask with ("Who are the parties?"), so it ranks low. Always include it.
+        chosen = top[:k]
+        if self.passages and 0 not in chosen:
+            chosen.append(0)
+        return [self.passages[i] for i in chosen]
