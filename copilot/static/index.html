@@ -16,6 +16,8 @@
   blockquote { margin: .4rem 0; padding-left: .8rem; border-left: 3px solid #ccc; color: #333; }
   button { padding: .4rem 1rem; }
   input[type=text] { width: 70%; padding: .4rem; }
+  details.card summary { cursor: pointer; }
+  .count { color: #666; font-weight: normal; }
 </style>
 </head>
 <body>
@@ -25,6 +27,10 @@
 <form id="up"><input type="file" name="file" accept=".pdf,.txt" required> <button>Analyze</button></form>
 <p id="status" class="muted"></p>
 <div id="flags"></div>
+<div id="clauses" hidden>
+  <h2>All clauses found</h2>
+  <div id="clause-list"></div>
+</div>
 
 <div id="qa" hidden>
   <h2>Ask about this contract</h2>
@@ -52,6 +58,15 @@ document.getElementById('up').onsubmit = async e => {
       <div>${esc(f.reason)}</div>
       ${f.evidence.map(ev => `<blockquote>${esc(ev.text)} <span class="muted">[p. ${ev.page ?? '?'}${ev.verified ? '' : ', unverified'}]</span></blockquote>`).join('')}
     </div>`).join('');
+  const quote = ev => `<blockquote>${esc(ev.text)} <span class="muted">[p. ${ev.page ?? '?'}${ev.verified ? '' : ', unverified'}]</span></blockquote>`;
+  const types = Object.entries(rep.clauses).sort(([a], [b]) => a.localeCompare(b));
+  document.getElementById('clause-list').innerHTML = types.length
+    ? types.map(([cat, items]) => `
+      <details class="card"><summary><b>${esc(cat)}</b> <span class="count">(${items.length})</span></summary>
+        ${items.map(quote).join('')}
+      </details>`).join('')
+    : '<p class="muted">No clauses found.</p>';
+  document.getElementById('clauses').hidden = false;
   document.getElementById('qa').hidden = false;
 };
 

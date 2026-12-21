@@ -38,3 +38,10 @@ def test_graph_routes_high_risk_to_review():
     out = build_graph(FakeLLM(), queue).invoke({"doc": load_text(CONTRACT, "msa.txt")})
     assert out["report"]["high_risk"] >= 1
     assert queue and all(item["document"] == "msa.txt" for item in queue)
+
+
+def test_locate_accepts_straight_quotes_for_curly_ones():
+    text = "Intro.\nLicensee shall pay [***] (the \u201cMilestone\u201d) to Licensor\u2019s account."
+    i = locate('Licensee shall pay [***] (the "Milestone") to Licensor\'s account.', text, 0, len(text))
+    assert i == text.index("Licensee")
+    assert locate("Licensee shall pay nothing.", text, 0, len(text)) is None

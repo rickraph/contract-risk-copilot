@@ -1,5 +1,6 @@
 """Clause extraction: chunk the contract, ask the fine-tuned model about each chunk,
 then locate every returned passage in the original text to get its page number."""
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 
@@ -21,24 +22,24 @@ class Clause:
         return asdict(self)
 
 
-def _normalize(s: str) -> str:
-    return " ".join(s.split())
+# Typographic characters the model tends to write in their plain form. Each maps to exactly
+# one character, so positions in the translated text equal positions in the original.
+PLAIN = str.maketrans({"\u201c": '"', "\u201d": '"', "\u201e": '"', "\u2018": "'", "\u2019": "'",
+                       "\u2010": "-", "\u2011": "-", "\u2013": "-", "\u2014": "-", "\u00a0": " "})
 
 
 def locate(passage: str, doc_text: str, chunk_start: int, chunk_end: int) -> int | None:
-    """Find a passage inside its chunk. Exact match first, then whitespace-insensitive."""
+    """Find a passage inside its chunk. Exact match first; then ignoring differences in
+    whitespace and in curly vs straight quotes/dashes."""
     i = doc_text.find(passage, chunk_start, chunk_end)
     if i != -1:
         return i
-    chunk = doc_text[chunk_start:chunk_end]
-    flat_chunk, flat_passage = _normalize(chunk), _normalize(passage)
-    j = flat_chunk.find(flat_passage)
-    if j == -1:
+    words = passage.translate(PLAIN).split()
+    if not words:
         return None
-    # map position in the flattened chunk back to the original chunk (approximate: first word)
-    first_word = flat_passage.split(" ", 1)[0]
-    k = chunk.find(first_word)
-    return chunk_start + k if k != -1 else chunk_start
+    pattern = r"\s+".join(re.escape(w) for w in words)
+    m = re.search(pattern, doc_text[chunk_start:chunk_end].translate(PLAIN))
+    return chunk_start + m.start() if m else None
 
 
 def extract_clauses(doc: Document, llm, workers: int = 2) -> tuple[list[Clause], dict]:
@@ -61,7 +62,7 @@ def extract_clauses(doc: Document, llm, workers: int = 2) -> tuple[list[Clause],
             if category not in CATEGORIES:
                 continue
             for passage in passages:
-                key = (category, _normalize(passage).lower())
+                key = (category, " ".join(passage.translate(PLAIN).split()).lower())
                 if key in seen:                    # same clause found again in an overlap
                     continue
                 seen.add(key)
