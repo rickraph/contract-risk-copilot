@@ -1,0 +1,200 @@
+{
+  "examples": 200,
+  "json_valid": 0.985,
+  "precision": 0.5294117647058824,
+  "recall": 0.5532786885245902,
+  "f1": 0.5410821643286573,
+  "tp": 135,
+  "fp": 120,
+  "fn": 109,
+  "empty_correct": 0.8440366972477065,
+  "grounded": 0.9803921568627451,
+  "per_type": {
+    "Agreement Date": [
+      6,
+      0,
+      2
+    ],
+    "Non-Compete": [
+      4,
+      9,
+      1
+    ],
+    "Effective Date": [
+      5,
+      6,
+      1
+    ],
+    "Termination For Convenience": [
+      7,
+      9,
+      3
+    ],
+    "Renewal Term": [
+      5,
+      1,
+      3
+    ],
+    "Expiration Date": [
+      7,
+      6,
+      3
+    ],
+    "Notice Period To Terminate Renewal": [
+      1,
+      7,
+      0
+    ],
+    "Ip Ownership Assignment": [
+      1,
+      4,
+      4
+    ],
+    "License Grant": [
+      12,
+      13,
+      6
+    ],
+    "Non-Transferable License": [
+      5,
+      6,
+      7
+    ],
+    "Warranty Duration": [
+      2,
+      1,
+      3
+    ],
+    "Uncapped Liability": [
+      0,
+      2,
+      3
+    ],
+    "Insurance": [
+      0,
+      8,
+      2
+    ],
+    "Governing Law": [
+      8,
+      2,
+      1
+    ],
+    "Cap On Liability": [
+      6,
+      6,
+      1
+    ],
+    "Document Name": [
+      5,
+      2,
+      1
+    ],
+    "Parties": [
+      27,
+      13,
+      19
+    ],
+    "Anti-Assignment": [
+      8,
+      3,
+      8
+    ],
+    "Covenant Not To Sue": [
+      0,
+      1,
+      2
+    ],
+    "Exclusivity": [
+      5,
+      1,
+      6
+    ],
+    "Revenue/Profit Sharing": [
+      2,
+      3,
+      1
+    ],
+    "Minimum Commitment": [
+      5,
+      3,
+      5
+    ],
+    "Change Of Control": [
+      0,
+      0,
+      1
+    ],
+    "Volume Restriction": [
+      3,
+      4,
+      1
+    ],
+    "Rofr/Rofo/Rofn": [
+      0,
+      0,
+      4
+    ],
+    "Audit Rights": [
+      3,
+      4,
+      3
+    ],
+    "Post-Termination Services": [
+      2,
+      2,
+      7
+    ],
+    "Joint Ip Ownership": [
+      1,
+      1,
+      0
+    ],
+    "Affiliate License-Licensee": [
+      2,
+      0,
+      5
+    ],
+    "Affiliate License-Licensor": [
+      0,
+      0,
+      1
+    ],
+    "Competitive Restriction Exception": [
+      0,
+      0,
+      2
+    ],
+    "Non-Disparagement": [
+      0,
+      1,
+      0
+    ],
+    "Irrevocable Or Perpetual License": [
+      1,
+      2,
+      2
+    ],
+    "Unlimited/All-You-Can-Eat-License": [
+      1,
+      0,
+      0
+    ],
+    "Most Favored Nation": [
+      1,
+      0,
+      0
+    ],
+    "Third Party Beneficiary": [
+      0,
+      0,
+      1
+    ]
+  },
+  "name": "served-q8-lora",
+  "backend": "server",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": null,
+  "split": "val",
+  "seconds_per_example": 1.4057346987724304
+}
