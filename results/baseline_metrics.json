@@ -1,0 +1,226 @@
+{
+  "examples": 200,
+  "json_valid": 0.93,
+  "precision": 0.027837259100642397,
+  "recall": 0.10655737704918032,
+  "f1": 0.04414261460101867,
+  "tp": 26,
+  "fp": 908,
+  "fn": 218,
+  "empty_correct": 0.4036697247706422,
+  "grounded": 0.815845824411135,
+  "per_type": {
+    "Exclusivity": [
+      1,
+      17,
+      10
+    ],
+    "Effective Date": [
+      2,
+      32,
+      4
+    ],
+    "Non-Compete": [
+      3,
+      13,
+      2
+    ],
+    "Document Name": [
+      0,
+      218,
+      6
+    ],
+    "Parties": [
+      3,
+      210,
+      43
+    ],
+    "Agreement Date": [
+      6,
+      76,
+      2
+    ],
+    "Expiration Date": [
+      0,
+      20,
+      10
+    ],
+    "Renewal Term": [
+      0,
+      18,
+      8
+    ],
+    "Notice Period To Terminate Renewal": [
+      0,
+      20,
+      1
+    ],
+    "Termination For Convenience": [
+      0,
+      9,
+      10
+    ],
+    "Non-Transferable License": [
+      0,
+      10,
+      12
+    ],
+    "No-Solicit Of Customers": [
+      0,
+      8,
+      0
+    ],
+    "Insurance": [
+      1,
+      9,
+      1
+    ],
+    "Source Code Escrow": [
+      0,
+      8,
+      0
+    ],
+    "No-Solicit Of Employees": [
+      0,
+      8,
+      0
+    ],
+    "Most Favored Nation": [
+      0,
+      10,
+      1
+    ],
+    "Third Party Beneficiary": [
+      0,
+      8,
+      1
+    ],
+    "Revenue/Profit Sharing": [
+      1,
+      8,
+      2
+    ],
+    "Affiliate License-Licensor": [
+      0,
+      8,
+      1
+    ],
+    "Ip Ownership Assignment": [
+      0,
+      9,
+      5
+    ],
+    "Unlimited/All-You-Can-Eat-License": [
+      0,
+      8,
+      1
+    ],
+    "Governing Law": [
+      5,
+      19,
+      4
+    ],
+    "License Grant": [
+      1,
+      11,
+      17
+    ],
+    "Rofr/Rofo/Rofn": [
+      0,
+      9,
+      4
+    ],
+    "Change Of Control": [
+      0,
+      9,
+      1
+    ],
+    "Price Restrictions": [
+      0,
+      8,
+      0
+    ],
+    "Cap On Liability": [
+      0,
+      8,
+      7
+    ],
+    "Competitive Restriction Exception": [
+      0,
+      8,
+      2
+    ],
+    "Uncapped Liability": [
+      0,
+      8,
+      3
+    ],
+    "Joint Ip Ownership": [
+      0,
+      8,
+      1
+    ],
+    "Non-Disparagement": [
+      0,
+      8,
+      0
+    ],
+    "Irrevocable Or Perpetual License": [
+      0,
+      8,
+      3
+    ],
+    "Minimum Commitment": [
+      0,
+      8,
+      10
+    ],
+    "Affiliate License-Licensee": [
+      0,
+      8,
+      7
+    ],
+    "Volume Restriction": [
+      0,
+      8,
+      4
+    ],
+    "Warranty Duration": [
+      0,
+      8,
+      5
+    ],
+    "Anti-Assignment": [
+      3,
+      11,
+      13
+    ],
+    "Post-Termination Services": [
+      0,
+      8,
+      9
+    ],
+    "Audit Rights": [
+      0,
+      9,
+      6
+    ],
+    "Covenant Not To Sue": [
+      0,
+      8,
+      2
+    ],
+    "Liquidated Damages": [
+      0,
+      8,
+      0
+    ],
+    "Section 8. Conditions to Obligations of the Remarketing Agent": [
+      0,
+      1,
+      0
+    ]
+  },
+  "model": "Qwen/Qwen3-1.7B",
+  "seconds_per_example": 5.515089602470398
+}
