@@ -179,6 +179,7 @@ class ContractIndex:
         store.add(doc_id, self.passages, embed([p["text"] for p in self.passages]))
         self.preamble = self._find_preamble()
         self.clause_passages: dict[str, list[int]] = {}
+        self.found: dict[str, list[dict]] = {}
 
     def _find_preamble(self) -> int:
         """Index of the passage that introduces the parties ("... is entered into by and
@@ -190,17 +191,21 @@ class ContractIndex:
         return 0
 
     def set_clauses(self, clauses) -> None:
-        """Remember which passages hold the clauses the extractor found, by clause type."""
-        self.clause_passages = {}
+        """Remember the clauses the extractor found (verified quotes only), and which passages hold them, by type."""
+        self.clause_passages, self.found = {}, {}
         for c in clauses:
             if c.char_start is None:
                 continue
+            self.found.setdefault(c.category, []).append({"text": c.text, "page": c.page})
             for i, p in enumerate(self.passages):
                 if p["start"] <= c.char_start < p["end"]:
                     self.clause_passages.setdefault(c.category, [])
                     if i not in self.clause_passages[c.category]:
                         self.clause_passages[c.category].append(i)
                     break
+
+    def clauses_of(self, category: str) -> list[dict]:
+        return self.found.get(category, [])
 
     def clause_types(self) -> list[str]:
         return sorted(self.clause_passages)

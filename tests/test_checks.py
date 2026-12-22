@@ -52,3 +52,37 @@ def test_citation_goes_to_the_passage_with_the_rare_words():
                {"text": "Made between the Trustees of Princeton University and BioNanomatrix LLC.", "page": 6}]
     text, _ = fix_citations("The parties are Princeton University and BioNanomatrix LLC.", sources)
     assert text.endswith("[p. 6]")
+
+
+def test_dates_are_found_from_standard_preamble_wording():
+    from copilot.checks import find_dates
+    t = ("This SUPPLY AGREEMENT is entered into as of April 2, 2026, and made effective as of "
+         "April 1, 2026 (Effective Date) between Freenome Limited and Biodesix, Inc.")
+    assert {k: t[s:e] for k, (s, e) in find_dates(t).items()} == {
+        "Effective Date": "April 1, 2026", "Agreement Date": "April 2, 2026"}
+    t = "THIS LICENSE AGREEMENT is made as of the 7th day of January, 2004 (the \u201cEffective Date\u201d) by and between"
+    assert {k: t[s:e] for k, (s, e) in find_dates(t).items()}["Agreement Date"] == "7th day of January, 2004"
+    assert find_dates("Licensee shall pay within 30 days of the invoice date.") == {}
+
+
+def test_snap_fixes_a_changed_word_among_the_first_words():
+    text = ("Supplier shall not transfer, assign, encumber or otherwise convey any such licenses, consents, "
+            "or permits to any third party without Buyer's prior written approval. Next sentence here.")
+    quote = ("Supplier will not transfer, assign, encumber or otherwise convey any such licenses, consents, "
+             "or permits to any third party without Buyer's prior written approval.")
+    s, e = snap_to_source(quote, text, 0, len(text))
+    assert text[s:e] == text[:text.index(" Next")]
+
+
+def test_snap_still_refuses_a_different_sentence():
+    text = "Supplier shall not transfer any licenses. The Buyer may audit the books once a year on notice."
+    quote = "Supplier will never sell its products to any competitor of the Buyer without written approval."
+    assert snap_to_source(quote, text, 0, len(text)) is None
+
+
+def test_short_fragments_are_not_parties():
+    for junk in ["or", "means", "and/or", "Party", "Parties", "\u201cParties\u201d"]:
+        assert is_heading("Parties", junk), junk
+    for name in ["Buyer", "Evofem Biosciences, Inc.", "PTx"]:
+        assert not is_heading("Parties", name), name
+    assert not is_heading("Agreement Date", "4/28/2017")

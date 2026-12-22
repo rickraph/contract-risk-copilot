@@ -40,7 +40,8 @@ def build_graph(llm, review_queue: list):
         clauses = state["clauses"]
         summary = {}
         for c in clauses:
-            summary.setdefault(c.category, []).append({"text": c.text, "page": c.page, "verified": c.verified})
+            summary.setdefault(c.category, []).append({"text": c.text, "page": c.page, "verified": c.verified,
+                                                      "relabelled_from": c.relabelled_from})
         return {"report": {
             "document": state["doc"].name,
             "risk_flags": state["flags"],

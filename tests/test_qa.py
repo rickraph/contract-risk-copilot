@@ -72,3 +72,26 @@ def test_stops_when_the_rewrite_repeats_an_earlier_search():
     out = answer_question(llm, FakeIndex(), "What is the liability cap?")
     assert out["self_check"]["searches"] == ["What is the liability cap?", "liability cap"]
     assert llm.replies == []
+
+
+def test_question_naming_a_clause_type_gets_its_definition_and_clauses():
+    llm = ScriptedLLM(["Licensee shall pay the Additional Milestone Payment [p. 3]."])
+    index = FakeIndex()
+    index.clause_types = lambda: ["Termination For Convenience"]
+    index.passages_for = lambda cats, per_type=2: [PASSAGES[2]] if cats == ["Termination For Convenience"] else []
+    out = answer_question(llm, index, "Can either party terminate for convenience?")
+    assert "Termination For Convenience: Can a party terminate this contract without cause" in llm.prompts[0]
+    assert out["sources"][0] == {"text": PASSAGES[2]["text"], "page": 3}      # the extractor's clause comes first
+
+
+def test_not_stated_answer_shows_the_extractors_clause_for_review():
+    not_stated = "The retrieved text does not state whether either party can terminate for convenience."
+    llm = ScriptedLLM([not_stated, '{"query": "terminate without cause"}', not_stated,
+                       '{"query": "terminate on notice"}', not_stated])
+    index = FakeIndex()
+    index.clauses_of = lambda t: ([{"text": "Either party may terminate this Agreement without cause upon 90 days' notice.",
+                                    "page": 3}] if t == "Termination For Convenience" else [])
+    out = answer_question(llm, index, "Can either party terminate for convenience?")
+    assert out["answer"].endswith('tagged this as Termination For Convenience: "Either party may terminate this '
+                                  "Agreement without cause upon 90 days' notice.\" [p. 3]. "
+                                  "Check whether it answers the question.")

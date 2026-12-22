@@ -1,5 +1,5 @@
 {
-  "_about": "End-to-end test set for the app on real SEC-filed PDFs (saved with a browser's Save as PDF). Expected answers were written by reading each contract. 'must' is a list of groups: every group must match, any phrase within a group is enough (case-insensitive). 'pages' = the answer should cite one of these pages. PDFs live in data/raw/app_eval/ (not committed); see 'source' for where each came from.",
+  "_about": "End-to-end test set for the app on real SEC-filed PDFs (saved with a browser's Save as PDF). Expected answers were written by reading each contract. 'must' is a list of groups: every group must match, any phrase within a group is enough (case-insensitive). 'pages' = the answer should cite one of these pages. PDFs live in data/raw/app_eval/ (not committed); see 'source' for where each came from. 'forbid_clauses' = text that must NOT be returned under that clause type (wrong-type mistakes found in testing).",
   "documents": [
     {
       "id": "accuray",
@@ -7,16 +7,80 @@
       "source": "CUAD test split: ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
       "cuad_title_contains": "ACCURAY",
       "expect_clauses": [
-        {"categories": ["Parties"], "contains": "Accuray"},
-        {"categories": ["Governing Law"], "contains": "Federal Republic of Germany"},
-        {"categories": ["Cap On Liability"], "contains": "twelve calendar months"}
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Accuray"
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "Federal Republic of Germany"
+        },
+        {
+          "categories": [
+            "Cap On Liability"
+          ],
+          "contains": "twelve calendar months"
+        }
       ],
       "forbid_categories": [],
       "questions": [
-        {"q": "Who are the parties?", "must": [["Accuray"], ["Siemens"]], "pages": [1]},
-        {"q": "Which country's law governs this agreement?", "must": [["Germany"]], "pages": [19]},
-        {"q": "What is the liability cap?", "must": [["twelve", "12 months", "12 calendar"]], "pages": [19]},
-        {"q": "How can the agreement be terminated?", "must": [["breach"], ["30 days", "thirty"]], "pages": [14]}
+        {
+          "q": "Who are the parties?",
+          "must": [
+            [
+              "Accuray"
+            ],
+            [
+              "Siemens"
+            ]
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "q": "Which country's law governs this agreement?",
+          "must": [
+            [
+              "Germany"
+            ]
+          ],
+          "pages": [
+            19
+          ]
+        },
+        {
+          "q": "What is the liability cap?",
+          "must": [
+            [
+              "twelve",
+              "12 months",
+              "12 calendar"
+            ]
+          ],
+          "pages": [
+            19
+          ]
+        },
+        {
+          "q": "How can the agreement be terminated?",
+          "must": [
+            [
+              "breach"
+            ],
+            [
+              "30 days",
+              "thirty"
+            ]
+          ],
+          "pages": [
+            14
+          ]
+        }
       ]
     },
     {
@@ -24,16 +88,89 @@
       "file": "data/raw/app_eval/zai_argenx_addendum4.pdf",
       "source": "Zai Lab 10-Q EX-10.1, filed 2026-11-05: Addendum No. 4 to Collaboration and License Agreement (argenx BV)",
       "expect_clauses": [
-        {"categories": ["Parties"], "contains": "argenx BV"},
-        {"categories": ["Governing Law"], "contains": "State of New York"},
-        {"categories": ["Revenue/Profit Sharing"], "contains": "Additional Milestone Payment"}
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "argenx BV"
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "State of New York"
+        },
+        {
+          "categories": [
+            "Revenue/Profit Sharing"
+          ],
+          "contains": "Additional Milestone Payment"
+        }
       ],
-      "forbid_categories": ["Non-Compete"],
+      "forbid_categories": [
+        "Non-Compete"
+      ],
       "questions": [
-        {"q": "Who are the parties?", "must": [["argenx"], ["Zai Auto Immune"]], "must_not": ["Zai Lab Limited (Licensor)", "Licensor is Zai"], "pages": [1]},
-        {"q": "Which law governs this addendum?", "must": [["New York"]], "pages": [6]},
-        {"q": "What milestone payment does the licensee have to pay?", "must": [["milestone"]], "pages": [3, 5]},
-        {"q": "What is the liability cap?", "must": [["does not state", "not stated", "could not find", "not found", "not mention", "not specif", "no information", "not contain", "not provide"]], "must_not": ["$"]}
+        {
+          "q": "Who are the parties?",
+          "must": [
+            [
+              "argenx"
+            ],
+            [
+              "Zai Auto Immune"
+            ]
+          ],
+          "must_not": [
+            "Zai Lab Limited (Licensor)",
+            "Licensor is Zai"
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "q": "Which law governs this addendum?",
+          "must": [
+            [
+              "New York"
+            ]
+          ],
+          "pages": [
+            6
+          ]
+        },
+        {
+          "q": "What milestone payment does the licensee have to pay?",
+          "must": [
+            [
+              "milestone"
+            ]
+          ],
+          "pages": [
+            3,
+            5
+          ]
+        },
+        {
+          "q": "What is the liability cap?",
+          "must": [
+            [
+              "does not state",
+              "not stated",
+              "could not find",
+              "not found",
+              "not mention",
+              "not specif",
+              "no information",
+              "not contain",
+              "not provide"
+            ]
+          ],
+          "must_not": [
+            "$"
+          ]
+        }
       ]
     },
     {
@@ -41,22 +178,167 @@
       "file": "data/raw/app_eval/princeton_bionano_license.pdf",
       "source": "Bionano Genomics 10-Q EX-10.10, filed 2024-08-07: License Agreement between Princeton University and BioNanomatrix LLC (2004)",
       "expect_clauses": [
-        {"categories": ["Parties"], "contains": "Princeton"},
-        {"categories": ["Parties"], "contains": "BioNanomatrix"},
-        {"categories": ["Governing Law"], "contains": "State of New Jersey"},
-        {"categories": ["License Grant"], "contains": "exclusive right and license"},
-        {"categories": ["Joint Ip Ownership", "Ip Ownership Assignment"], "contains": "owned jointly"},
-        {"categories": ["Termination For Convenience"], "contains": "sixty (60) days"},
-        {"categories": ["Audit Rights"], "contains": "independent certified public accounting firm"}
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Princeton"
+        },
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "BioNanomatrix"
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "State of New Jersey"
+        },
+        {
+          "categories": [
+            "License Grant"
+          ],
+          "contains": "exclusive right and license"
+        },
+        {
+          "categories": [
+            "Joint Ip Ownership",
+            "Ip Ownership Assignment"
+          ],
+          "contains": "owned jointly"
+        },
+        {
+          "categories": [
+            "Termination For Convenience"
+          ],
+          "contains": "sixty (60) days"
+        },
+        {
+          "categories": [
+            "Audit Rights"
+          ],
+          "contains": "independent certified public accounting firm"
+        }
       ],
-      "forbid_categories": ["Non-Compete"],
+      "forbid_categories": [
+        "Non-Compete"
+      ],
       "questions": [
-        {"q": "Who are the parties?", "must": [["Princeton"], ["BioNanomatrix"]], "pages": [6]},
-        {"q": "Which law governs this agreement?", "must": [["New Jersey"]], "pages": [28]},
-        {"q": "Who owns improvements made by BioNanomatrix?", "must": [["owned by BioNanomatrix", "BioNanomatrix owns", "BioNanomatrix shall own", "belong to BioNanomatrix", "BioNanomatrix Improvements"]], "must_not": ["owned by Princeton."], "pages": [12]},
-        {"q": "Can BioNanomatrix terminate the agreement?", "must": [["sixty", "60"]], "pages": [24]},
-        {"q": "Can the licensee grant sublicenses?", "must": [["yes", "right to grant sublicense", "may grant sublicense", "can grant sublicense", "may sublicense", "can sublicense", "grants to BioNanomatrix the right"]], "must_not": ["cannot grant", "not allowed", "may not grant"], "pages": [12]},
-        {"q": "What is the liability cap?", "must": [["consequential", "does not state", "not stated", "no cap", "not specif", "could not find", "not contain", "not provide"]], "must_not": ["$"], "pages": [24]}
+        {
+          "q": "Who are the parties?",
+          "must": [
+            [
+              "Princeton"
+            ],
+            [
+              "BioNanomatrix"
+            ]
+          ],
+          "pages": [
+            6
+          ]
+        },
+        {
+          "q": "Which law governs this agreement?",
+          "must": [
+            [
+              "New Jersey"
+            ]
+          ],
+          "pages": [
+            28
+          ]
+        },
+        {
+          "q": "Who owns improvements made by BioNanomatrix?",
+          "must": [
+            [
+              "owned by BioNanomatrix",
+              "BioNanomatrix owns",
+              "BioNanomatrix shall own",
+              "belong to BioNanomatrix",
+              "BioNanomatrix Improvements"
+            ]
+          ],
+          "must_not": [
+            "owned by Princeton."
+          ],
+          "pages": [
+            12
+          ]
+        },
+        {
+          "q": "Can BioNanomatrix terminate the agreement?",
+          "must": [
+            [
+              "sixty",
+              "60"
+            ]
+          ],
+          "pages": [
+            24
+          ]
+        },
+        {
+          "q": "Can the licensee grant sublicenses?",
+          "must": [
+            [
+              "yes",
+              "right to grant sublicense",
+              "may grant sublicense",
+              "can grant sublicense",
+              "may sublicense",
+              "can sublicense",
+              "grants to BioNanomatrix the right"
+            ]
+          ],
+          "must_not": [
+            "cannot grant",
+            "not allowed",
+            "may not grant"
+          ],
+          "pages": [
+            12
+          ]
+        },
+        {
+          "q": "What is the liability cap?",
+          "must": [
+            [
+              "consequential",
+              "does not state",
+              "not stated",
+              "no cap",
+              "not specif",
+              "could not find",
+              "not contain",
+              "not provide"
+            ]
+          ],
+          "must_not": [
+            "$"
+          ],
+          "pages": [
+            24
+          ]
+        }
+      ],
+      "forbid_clauses": [
+        {
+          "categories": [
+            "Covenant Not To Sue"
+          ],
+          "contains": "infringing activity has not been abated"
+        },
+        {
+          "categories": [
+            "Non-Compete",
+            "Audit Rights"
+          ],
+          "contains": "Covenant not to Sue"
+        }
       ]
     },
     {
@@ -64,13 +346,242 @@
       "file": "data/raw/app_eval/honda_agent_accession_letter.pdf",
       "source": "American Honda Finance 10-Q EX-1.2, filed 2026-08-11: Agent Accession Letters to a Distribution Agreement (not a full contract)",
       "expect_clauses": [
-        {"categories": ["Governing Law"], "contains": "STATE OF NEW YORK"}
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "STATE OF NEW YORK"
+        }
       ],
-      "forbid_categories": ["Non-Compete", "Uncapped Liability"],
+      "forbid_categories": [
+        "Non-Compete",
+        "Uncapped Liability"
+      ],
       "questions": [
-        {"q": "Which law governs this letter?", "must": [["New York"]], "pages": [3, 7, 11]},
-        {"q": "Which agreement does this letter supplement?", "must": [["Distribution Agreement"]]},
-        {"q": "What is the liability cap?", "must": [["does not state", "not stated", "could not find", "not found", "not mention", "not specif", "no information", "not contain", "not provide"]], "must_not": ["$"]}
+        {
+          "q": "Which law governs this letter?",
+          "must": [
+            [
+              "New York"
+            ]
+          ],
+          "pages": [
+            3,
+            7,
+            11
+          ]
+        },
+        {
+          "q": "Which agreement does this letter supplement?",
+          "must": [
+            [
+              "Distribution Agreement"
+            ]
+          ]
+        },
+        {
+          "q": "What is the liability cap?",
+          "must": [
+            [
+              "does not state",
+              "not stated",
+              "could not find",
+              "not found",
+              "not mention",
+              "not specif",
+              "no information",
+              "not contain",
+              "not provide"
+            ]
+          ],
+          "must_not": [
+            "$"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biodesix_supply",
+      "file": "data/raw/app_eval/biodesix_freenome_supply.pdf",
+      "source": "Biodesix 10-Q EX-10.1, filed 2026-08-05: Supply Agreement between Freenome Limited and Biodesix, Inc. (effective 2026-04-01). Governing-law state is redacted; liability section excludes indirect damages but sets no amount.",
+      "expect_clauses": [
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Freenome Limited"
+        },
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Biodesix"
+        },
+        {
+          "categories": [
+            "Effective Date",
+            "Agreement Date"
+          ],
+          "contains": "April 1, 2026"
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "laws of the State of [***]"
+        },
+        {
+          "categories": [
+            "Cap On Liability"
+          ],
+          "contains": "WILL BE LIABLE TO THE OTHER PARTY"
+        },
+        {
+          "categories": [
+            "Insurance"
+          ],
+          "contains": "program of insurance"
+        },
+        {
+          "categories": [
+            "Audit Rights"
+          ],
+          "contains": "Biodesix's representatives shall be granted access"
+        }
+      ],
+      "forbid_categories": [
+        "Exclusivity",
+        "Non-Compete"
+      ],
+      "forbid_clauses": [
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "Quality Agreement"
+        },
+        {
+          "categories": [
+            "Insurance"
+          ],
+          "contains": "DISCLAIMS"
+        },
+        {
+          "categories": [
+            "Cap On Liability"
+          ],
+          "contains": "Purchase Price"
+        }
+      ],
+      "questions": [
+        {
+          "q": "Who are the parties?",
+          "must": [
+            [
+              "Freenome"
+            ],
+            [
+              "Biodesix"
+            ]
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "q": "When is the effective date?",
+          "must": [
+            [
+              "April 1, 2026"
+            ]
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "q": "Which law governs this agreement?",
+          "must": [
+            [
+              "[***]",
+              "redact",
+              "not specif",
+              "does not state",
+              "not stated",
+              "not disclosed",
+              "omitted"
+            ]
+          ],
+          "must_not": [
+            "Delaware",
+            "New York",
+            "Colorado",
+            "England",
+            "California"
+          ],
+          "pages": [
+            26
+          ]
+        },
+        {
+          "q": "What is the liability cap?",
+          "must": [
+            [
+              "indirect",
+              "consequential",
+              "does not state",
+              "not stated",
+              "no cap",
+              "not specif"
+            ]
+          ],
+          "must_not": [
+            "$"
+          ],
+          "pages": [
+            21
+          ]
+        },
+        {
+          "q": "How can the agreement be terminated?",
+          "must": [
+            [
+              "material breach"
+            ]
+          ],
+          "pages": [
+            22
+          ]
+        },
+        {
+          "q": "Can Biodesix audit Freenome?",
+          "must": [
+            [
+              "yes",
+              "audit",
+              "inspect"
+            ]
+          ],
+          "must_not": [
+            "cannot audit",
+            "may not audit"
+          ],
+          "pages": [
+            14,
+            17
+          ]
+        },
+        {
+          "q": "What insurance must the parties keep?",
+          "must": [
+            [
+              "insurance"
+            ]
+          ],
+          "pages": [
+            21
+          ]
+        }
       ]
     }
   ]

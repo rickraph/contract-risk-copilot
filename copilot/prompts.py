@@ -42,11 +42,17 @@ QA_SYSTEM = (
     "3. Cite each fact with the page of its excerpt, like [p. 4].\n"
     "4. If the excerpts do not contain the answer, or only part of it, say what is missing: "
     "\"The retrieved text does not state ...\". Do not answer from general knowledge.\n"
+    "5. Contracts use many wordings for the same legal idea. When a definition of a legal term is "
+    "given, decide from the meaning, not the exact words: \"without cause\" or \"for any reason\" on "
+    "notice is termination for convenience.\n"
+    "6. Say which party holds each right or duty. Write \"either party\" only if the text gives it to both.\n"
     "Keep the answer short."
 )
 
 
-def qa_messages(question: str, passages: list[dict]) -> list[dict]:
+def qa_messages(question: str, passages: list[dict], terms: dict[str, str] | None = None) -> list[dict]:
     context = "\n\n".join(f"Excerpt {i + 1} (page {p['page']}):\n{p['text']}" for i, p in enumerate(passages))
+    glossary = "".join(f"\n- {name}: {meaning}" for name, meaning in (terms or {}).items())
+    glossary = f"\n\nLegal terms in the question (what lawyers mean by them):{glossary}" if glossary else ""
     return [{"role": "system", "content": QA_SYSTEM},
-            {"role": "user", "content": f"Excerpts:\n{context}\n\nQuestion: {question}"}]
+            {"role": "user", "content": f"Excerpts:\n{context}{glossary}\n\nQuestion: {question}"}]

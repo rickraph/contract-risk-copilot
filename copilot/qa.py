@@ -11,7 +11,14 @@ check is deterministic (checks.check_answer): it flags an answer that says it fo
 or that contains names or numbers that appear in none of its sources. rewrite asks the base
 model (adapter off) for contract-style search words and for the relevant clause types among
 those the extractor found; their passages are added to the context. finalize fixes citations
-and, if names are still unsupported after the retries, says so instead of hiding it.
+and, if names are still unsupported after the retries, says so instead of hiding it. If the
+answer is "not stated" but the extractor found a clause of the type the question names, the two
+disagree: the clause is shown with its page for a person to check (the small base model often
+misses a clause worded differently, e.g. "terminate without cause" for "for convenience").
+
+A question that names a clause type ("terminate for convenience", "liability cap") also gets,
+from the first attempt, the extractor's clauses of that type and CUAD's definition of the term
+(copilot/definitions.py), so wording like "terminate without cause" is recognised.
 
 self_correct=False runs the earlier single pass: retrieve -> answer.
 """
@@ -22,6 +29,7 @@ from typing import TypedDict
 from langgraph.graph import END, StateGraph
 
 from .checks import check_answer, fix_citations
+from .definitions import DEFINITIONS, types_in
 from .prompts import qa_messages
 from .tracing import span
 
@@ -69,6 +77,11 @@ def _parse_rewrite(raw: str, question: str, allowed: list[str]) -> tuple[str, li
     return query, types
 
 
+def _short(text: str, words: int = 60) -> str:
+    w = text.split()
+    return " ".join(w[:words]) + (" ..." if len(w) > words else "")
+
+
 def build_qa_graph(llm, index, self_correct: bool = True):
     def retrieve(state: QAState) -> QAState:
         with span("qa.retrieve", kind="RETRIEVER", query=state["query"]):
@@ -79,7 +92,8 @@ def build_qa_graph(llm, index, self_correct: bool = True):
             return {"passages": _merge(hinted, found, state.get("passages", []))}
 
     def answer(state: QAState) -> QAState:
-        raw = llm.chat(qa_messages(state["question"], state["passages"]), adapter_scale=0.0, max_tokens=512)
+        terms = {t: DEFINITIONS[t] for t in types_in(state["question"])} if self_correct else None
+        raw = llm.chat(qa_messages(state["question"], state["passages"], terms), adapter_scale=0.0, max_tokens=512)
         return {"answer": raw.strip()}
 
     def check(state: QAState) -> QAState:
@@ -109,6 +123,14 @@ def build_qa_graph(llm, index, self_correct: bool = True):
         if missing:
             text += ("\n\nCheck: these words were not found in the sources above: "
                      + ", ".join(f'"{w}"' for w in missing[:5]) + ".")
+        if state["check"]["not_found"]:   # the two models disagree: show the extractor's clause, let a person decide
+            for t in types_in(state["question"]):
+                found = index.clauses_of(t) if hasattr(index, "clauses_of") else []
+                if found:
+                    c = found[0]
+                    text += (f'\n\nReview: the clause extractor tagged this as {t}: "{_short(c["text"])}" '
+                             f'[p. {c["page"]}]. Check whether it answers the question.')
+                    break
         return {"answer": text}
 
     g = StateGraph(QAState)
@@ -132,7 +154,10 @@ def build_qa_graph(llm, index, self_correct: bool = True):
 
 def answer_question(llm, index, question: str, self_correct: bool = True) -> dict:
     with span("ask", question=question, self_correct=self_correct):
-        state = build_qa_graph(llm, index, self_correct).invoke({"question": question, "query": question})
+        start = {"question": question, "query": question}
+        if self_correct:   # a question that names a clause type gets the extractor's clauses of that type
+            start["clause_types"] = [t for t in types_in(question) if t in index.clause_types()]
+        state = build_qa_graph(llm, index, self_correct).invoke(start)
     steps = state.get("steps", [])
     return {
         "answer": state["answer"],

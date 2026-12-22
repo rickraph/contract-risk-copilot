@@ -63,6 +63,8 @@ def evaluate(doc_case: dict, llm, self_correct: bool) -> dict:
                   for cat in e["categories"] for c in found.get(cat, []))
         expect.append({**e, "found": hit})
     forbidden = [cat for cat in doc_case.get("forbid_categories", []) if cat in found]
+    wrong_type = [f"{c.category}: {f['contains']}" for f in doc_case.get("forbid_clauses", [])
+                  for cat in f["categories"] for c in found.get(cat, []) if norm(f["contains"]) in norm(c.text)]
     headings = [{"category": c.category, "text": c.text} for c in clauses if is_heading(c.category, c.text)]
 
     cuad = None
@@ -80,7 +82,7 @@ def evaluate(doc_case: dict, llm, self_correct: bool) -> dict:
     qa_s = time.time() - t0
 
     return {"id": doc_case["id"], "stats": stats, "extract_seconds": round(extract_s, 1),
-            "qa_seconds": round(qa_s, 1), "expected_clauses": expect, "forbidden_found": forbidden,
+            "qa_seconds": round(qa_s, 1), "expected_clauses": expect, "forbidden_found": forbidden, "wrong_type_found": wrong_type,
             "heading_clauses": headings, "cuad": cuad, "questions": questions}
 
 
@@ -91,6 +93,8 @@ def summarize(docs: list[dict]) -> dict:
     return {
         "expected_clauses_found": f'{sum(e["found"] for e in exp)}/{len(exp)}',
         "forbidden_types_found": sum(len(d["forbidden_found"]) for d in docs),
+        "known_wrong_type_clauses": sum(len(d["wrong_type_found"]) for d in docs),
+        "hidden_by_type_check": sum(d["stats"].get("hidden_by_type_check", 0) for d in docs),
         "heading_clauses": sum(len(d["heading_clauses"]) for d in docs),
         "unverified_quotes": sum(d["stats"]["unverified"] for d in docs),
         "invalid_json_chunks": sum(d["stats"]["invalid_json_chunks"] for d in docs),

@@ -45,3 +45,34 @@ def test_locate_accepts_straight_quotes_for_curly_ones():
     i = locate('Licensee shall pay [***] (the "Milestone") to Licensor\'s account.', text, 0, len(text))
     assert i == text.index("Licensee")
     assert locate("Licensee shall pay nothing.", text, 0, len(text)) is None
+
+
+def test_type_check_hides_doubtful_clauses_but_keeps_them_visible(monkeypatch):
+    from copilot import verifier
+    monkeypatch.setattr(verifier, "confidence", lambda cat, text: 0.01 if cat == "Non-Compete" else 0.9)
+    monkeypatch.setattr(verifier, "threshold", lambda: 0.27)
+    doc = Document(text=CONTRACT, page_starts=[0])
+    clauses, stats = extract_clauses(doc, FakeLLM())
+    assert "Non-Compete" not in {c.category for c in clauses}
+    assert stats["hidden_by_type_check"] == 1
+    assert stats["hidden"][0]["category"] == "Non-Compete" and stats["hidden"][0]["type_confidence"] == 0.01
+
+
+def test_type_check_relabels_when_sure_of_another_type(monkeypatch):
+    from copilot import verifier
+    monkeypatch.setattr(verifier, "confidence", lambda cat, text: 0.05 if cat == "Non-Compete" else 0.9)
+    monkeypatch.setattr(verifier, "threshold", lambda: 0.27)
+    monkeypatch.setattr(verifier, "best_other_type", lambda cat, text: ("Exclusivity", 0.99))
+    clauses, stats = extract_clauses(Document(text=CONTRACT, page_starts=[0]), FakeLLM())
+    moved = [c for c in clauses if c.relabelled_from == "Non-Compete"]
+    assert len(moved) == 1 and moved[0].category == "Exclusivity"
+    assert stats["relabelled_by_type_check"] == 1 and stats["hidden_by_type_check"] == 0
+
+
+def test_missing_dates_are_filled_from_the_preamble():
+    text = ("SUPPLY AGREEMENT. This Agreement is entered into as of April 2, 2026, and made effective as of "
+            "April 1, 2026 (Effective Date) between A Inc. and B Ltd. ") + CONTRACT
+    clauses, stats = extract_clauses(Document(text=text, page_starts=[0]), FakeLLM())
+    dates = {c.category: c.text for c in clauses if "Date" in c.category}
+    assert dates == {"Agreement Date": "April 2, 2026", "Effective Date": "April 1, 2026"}
+    assert stats["dates_filled_by_rule"] == 2

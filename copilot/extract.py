@@ -6,13 +6,19 @@ With self_correct=True (the default) three repairs run on the model's output:
      at a low temperature so the retry can differ);
   2. a "clause" that is only a heading or section number is dropped (checks.is_heading);
   3. a quote that is not word for word in the contract is snapped to the real text when
-     it is at least 85% similar (checks.snap_to_source); otherwise it stays "unverified".
+     it is at least 85% similar (checks.snap_to_source); otherwise it stays "unverified";
+  4. a second model checks the clause type (verifier.py, trained on CUAD's lawyer labels).
+     A clause it doubts is re-labelled if it is at least 95% sure of another type, otherwise
+     moved to stats["hidden"] (not deleted, so a reviewer can still see it);
+  5. if the model returned no Agreement Date or Effective Date containing an actual date, the preamble is searched for
+     the standard wording ("entered into as of <date>", "effective as of <date>").
 """
 import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 
-from .checks import PLAIN, is_heading, snap_to_source
+from . import verifier
+from .checks import DATE, PLAIN, find_dates, is_heading, snap_to_source
 from .chunking import chunk_bounds
 from .pdf import Document
 from .prompts import CATEGORIES, extraction_messages
@@ -26,6 +32,7 @@ class Clause:
     page: int | None          # None if the passage could not be found in the contract
     char_start: int | None
     verified: bool            # True = copied word for word from the contract
+    relabelled_from: str | None = None   # set when the type check moved it to another type
 
     def to_dict(self):
         return asdict(self)
@@ -67,7 +74,9 @@ def extract_clauses(doc: Document, llm, workers: int = 2,
 
     clauses, seen = [], set()
     stats = {"chunks": len(bounds), "invalid_json_chunks": 0, "json_retries": 0,
-             "repaired_json_chunks": 0, "dropped_headings": 0, "snapped_quotes": 0}
+             "repaired_json_chunks": 0, "dropped_headings": 0, "snapped_quotes": 0, "hidden_by_type_check": 0,
+             "relabelled_by_type_check": 0}
+    hidden = []
     for (start, end), parsed, retries in answers:
         stats["json_retries"] += retries
         if parsed is None:
@@ -90,11 +99,34 @@ def extract_clauses(doc: Document, llm, workers: int = 2,
                 key = (category, " ".join(passage.translate(PLAIN).split()).lower())
                 if key in seen:                    # same clause found again in an overlap
                     continue
+                clause = Clause(category, passage, page=doc.page_of(pos) if pos is not None else None,
+                                char_start=pos, verified=pos is not None)
+                score = verifier.confidence(category, passage) if self_correct else None
+                if score is not None and score < verifier.threshold():
+                    other = verifier.best_other_type(category, passage)
+                    if other is None:
+                        seen.add(key)
+                        stats["hidden_by_type_check"] += 1
+                        hidden.append({**clause.to_dict(), "type_confidence": round(score, 3)})
+                        continue
+                    seen.add(key)                  # the original label, so repeats skip straight away
+                    clause.category, clause.relabelled_from = other[0], category
+                    key = (other[0], key[1])
+                    if key in seen:
+                        continue
+                    stats["relabelled_by_type_check"] += 1
                 seen.add(key)
-                clauses.append(Clause(category, passage,
-                                      page=doc.page_of(pos) if pos is not None else None,
-                                      char_start=pos, verified=pos is not None))
+                clauses.append(clause)
+    if self_correct:
+        # a date clause only counts if it contains a date ("As of the Effective Date, ..." does not)
+        have = {c.category for c in clauses if re.search(DATE, c.text, re.I)}
+        preamble = re.search(r"\b(by and between|entered into|is made|made and entered)\b", doc.text, re.I)
+        for category, (s, e) in find_dates(doc.text, max(0, preamble.start() - 300) if preamble else 0).items():
+            if category not in have:
+                clauses.append(Clause(category, doc.text[s:e], page=doc.page_of(s), char_start=s, verified=True))
+                stats["dates_filled_by_rule"] = stats.get("dates_filled_by_rule", 0) + 1
     clauses.sort(key=lambda c: (c.char_start is None, c.char_start or 0))
     stats["clauses"] = len(clauses)
     stats["unverified"] = sum(not c.verified for c in clauses)
+    stats["hidden"] = sorted(hidden, key=lambda h: h["char_start"] or 0)
     return clauses, stats

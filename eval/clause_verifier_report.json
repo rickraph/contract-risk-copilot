@@ -1,0 +1,41 @@
+{
+  "threshold": 0.27,
+  "trained_on": {
+    "clauses": 7044,
+    "unlabelled_sentences": 19257
+  },
+  "val": {
+    "passages_checked": 180,
+    "wrong_passages_removed": 51,
+    "wrong_passages_total": 91,
+    "correct_passages_lost": 1,
+    "correct_passages_total": 89,
+    "before": {
+      "precision": 0.5473,
+      "recall": 0.5451,
+      "f1": 0.5462
+    },
+    "after": {
+      "precision": 0.6911,
+      "recall": 0.541,
+      "f1": 0.6069
+    }
+  },
+  "test": {
+    "passages_checked": 1045,
+    "wrong_passages_removed": 266,
+    "wrong_passages_total": 539,
+    "correct_passages_lost": 24,
+    "correct_passages_total": 506,
+    "before": {
+      "precision": 0.5003,
+      "recall": 0.5472,
+      "f1": 0.5227
+    },
+    "after": {
+      "precision": 0.6027,
+      "recall": 0.5302,
+      "f1": 0.5641
+    }
+  }
+}

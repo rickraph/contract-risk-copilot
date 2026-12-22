@@ -58,7 +58,8 @@ document.getElementById('up').onsubmit = async e => {
       <div>${esc(f.reason)}</div>
       ${f.evidence.map(ev => `<blockquote>${esc(ev.text)} <span class="muted">[p. ${ev.page ?? '?'}${ev.verified ? '' : ', unverified'}]</span></blockquote>`).join('')}
     </div>`).join('');
-  const quote = ev => `<blockquote>${esc(ev.text)} <span class="muted">[p. ${ev.page ?? '?'}${ev.verified ? '' : ', unverified'}]</span></blockquote>`;
+  const quote = ev => `<blockquote>${esc(ev.text)} <span class="muted">[p. ${ev.page ?? '?'}${ev.verified ? '' : ', unverified'}]` +
+    `${ev.relabelled_from ? ` · type corrected from ${esc(ev.relabelled_from)}` : ''}</span></blockquote>`;
   const types = Object.entries(rep.clauses).sort(([a], [b]) => a.localeCompare(b));
   document.getElementById('clause-list').innerHTML = types.length
     ? types.map(([cat, items]) => `
@@ -66,6 +67,15 @@ document.getElementById('up').onsubmit = async e => {
         ${items.map(quote).join('')}
       </details>`).join('')
     : '<p class="muted">No clauses found.</p>';
+  const hidden = rep.stats.hidden || [];
+  if (hidden.length) {
+    document.getElementById('clause-list').innerHTML += `
+      <details class="card"><summary><b>Hidden by type check</b> <span class="count">(${hidden.length})</span>
+        <span class="muted">: a second model doubts the clause type; shown here for review</span></summary>
+        ${hidden.map(h => `<blockquote><b>${esc(h.category)}</b> (confidence ${h.type_confidence}): ${esc(h.text)}
+          <span class="muted">[p. ${h.page ?? '?'}]</span></blockquote>`).join('')}
+      </details>`;
+  }
   document.getElementById('clauses').hidden = false;
   document.getElementById('qa').hidden = false;
 };

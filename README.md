@@ -34,24 +34,40 @@ If you compress to 4-bit, merge the adapter first: putting an adapter on an alre
 
 **End-to-end demo** (32-page distributor agreement from the test split): 37 chunks analysed in 50 s; 94 clauses found, 90 of them verified verbatim in the PDF; 9 of the 13 clause types the lawyers labelled were found. Cited Q&A answered governing law (p. 19), the liability cap (p. 18) and termination (p. 15) correctly. The report is in `results/demo/accuray_report.json`.
 
-**Self-correction on real PDFs.** Four SEC-filed documents (the distributor agreement above, a 2026 licence addendum, a 2004 university licence with a 5-page table of contents, and a letter that is not a full contract) with 14 expected clauses and 17 questions whose answers were written by reading each document (`eval/app_cases.json`, run with `scripts/08_eval_app.py --mode both`):
+**Self-correction on real PDFs.** Five SEC-filed documents (the distributor agreement above, a 2026 licence addendum, a 2004 university licence with a 5-page table of contents, a letter that is not a full contract, and a 2026 supply agreement) with 21 expected clauses, 24 questions whose answers were written by reading each document, and known wrong extractions that must not come back (`eval/app_cases.json`, run with `scripts/08_eval_app.py --mode both`):
 
 | | Single pass | Self-correcting |
 |---|---|---|
-| Expected clauses found (verified quote) | 13/14 | **14/14** |
-| Clause types that are not in the contract | 1 | **0** |
-| Headings / table-of-contents lines returned as clauses | 20 | **0** |
-| Unverified quotes | 1 | **0** |
-| Questions answered correctly | 16/17 | 16/17 |
-| Answers citing the right page | 7/14 | **12/14** |
-| Time: extraction / 17 questions | 71 s / 23 s | 66 s / 24 s |
+| Expected clauses found (verified quote) | 21/21 | 21/21 |
+| Known wrong-type clauses (e.g. a price clause tagged "Cap On Liability") | 5 | **0** |
+| Clause types that are not in the contract | 1 | 1 |
+| Headings / table-of-contents lines returned as clauses | 10 | **0** |
+| Unverified quotes | 0 | 0 |
+| Questions answered correctly | 23/24 | **24/24** |
+| Answers citing the right page | 7/21 | **18/21** |
+| Time: extraction / 24 questions | 96 s / 29 s | 97 s / 41 s |
 
 What corrects itself, and how it is checked without trusting the model:
 
-- **Extraction:** invalid JSON is asked again at a low temperature; a "clause" under 6 words is dropped unless it is a name, date or title (in CUAD, 0-6% of lawyer answers for the other types are that short); a quote that is not word for word in the contract is snapped to the real text when it is at least 85% similar (e.g. "agenx BV" → "argenx BV").
-- **Q&A, a LangGraph loop:** `retrieve → answer → check`. If the answer says it found nothing, or names something that appears in none of its sources, the model rewrites the search and picks relevant clause types from those the extractor found; their passages are added and it answers again (at most 2 more rounds; it stops early if a search would repeat). Citations to pages that were not among the sources are removed, and an uncited answer gets the page of its best-matching source.
+- **Extraction:** invalid JSON is asked again at a low temperature; a "clause" under 6 words is dropped unless it is a name, date or title (in CUAD, 0-6% of lawyer answers for the other types are that short), and a name or date with no capital letter or digit ("or", "means") is dropped too; a quote that is not word for word in the contract is snapped to the real text when it is at least 85% similar (e.g. "agenx BV" → "argenx BV", or "will" for "shall" in the first words).
+- **Clause-type check, a second model:** a TF-IDF + logistic-regression classifier (`scripts/09_train_clause_verifier.py`, trained in seconds on CPU) learned from CUAD's training contracts what each clause type looks like, and what ordinary sentences look like. A clause it scores below 0.27 for its type is hidden (still listed under "Hidden by type check" in the UI); if it is at least 95% sure of another type, the clause is relabelled instead. The threshold was chosen on validation to keep 98% of correct clauses. On the held-out test contracts it removed 266 of 539 wrong passages and lost 24 of 506 correct ones: **F1 52.3% → 56.4%** (precision 50.0% → 60.3%, recall 54.7% → 53.0%).
+- **Dates:** if no Agreement Date or Effective Date clause contains an actual date, the opening paragraph is searched for the usual wording ("entered into as of April 2, 2026", "effective as of …").
+- **Q&A, a LangGraph loop:** `retrieve → answer → check`. If the answer says it found nothing, or names something that appears in none of its sources, the model rewrites the search and picks relevant clause types from those the extractor found; their passages are added and it answers again (at most 2 more rounds; it stops early if a search would repeat). A question that names a clause type ("terminate for convenience", "liability cap") gets that type's clauses and CUAD's definition of the term from the start. Citations to pages that were not among the sources are removed, and an uncited answer gets the page of its best-matching source.
+- **When the two models disagree:** if Q&A answers "not stated" but the extractor found a clause of the type the question names, the answer shows that clause and its page for a person to check, instead of a bare "not stated".
 
-On CUAD's own text the heading filter changes almost nothing (test F1 52.27% → 52.23%; validation 54.6% → 55.0%); it matters on real PDFs. The one remaining wrong answer (termination of the distributor agreement: cites p. 15 and omits the 30-day cure period) is supported by its sources, just incomplete. Checks like these cannot catch that. That is what the human review queue is for.
+On CUAD's own text the heading filter changes almost nothing (test F1 52.27% → 52.23%; validation 54.6% → 55.0%); it matters on real PDFs. The remaining type error is an "Exclusivity" clause in the supply agreement that is about the agreement's *terms* being exclusive, not exclusive dealing; the type check scores it 0.60, so it stays.
+
+**Stress test on unseen contracts** (`scripts/10_stress_test.py`). There are no answers to compare with, so it looks for symptoms: quotes not in the PDF, sentences broken across lines, answers with unsupported words or no citation, and the extractor and Q&A disagreeing. It runs on 8 recent EDGAR contracts of different kinds (licence, supply, services, lease, distribution, manufacturing, consulting, collaboration; 14 to 109 pages). It found mistakes the 5-document set did not have, each fixed in general rather than for that contract:
+
+| Found | General fix | Result on the 8 contracts |
+|---|---|---|
+| Typeset ligatures ("conﬂict" is one character for "fl") stopped quotes and searches from matching | spell them out when reading the PDF | unverified quotes 5 → 2 |
+| A changed word in the first words of a quote defeated snapping | snap from either end | (included above) |
+| Fragments such as "or", "means", "Parties" returned as party names | names and dates must contain a capital letter or a digit | dropped by the rule (unit-tested) |
+| "Terminate without cause on 90 days' notice" answered "not stated" for "terminate for convenience" | CUAD's definition in the prompt; show the extractor's clause when the two disagree | of 7 "not stated" answers where the extractor had a clause (6 termination, 1 governing law), 6 now show that clause; in 2 of those the extractor's clause is itself wrong (termination for breach), which the reviewer sees |
+
+The 2 remaining unverified quotes are joined from two separate places in the contract, or a one-word role quoted from the wrong chunk. They are correctly marked unverified. The test re-uses the downloaded PDFs (`data/raw/stress/`); `--refresh` downloads new ones.
+
 
 ## How it works
 
@@ -89,9 +105,13 @@ One model sits in GPU memory. Each request picks the LoRA scale: 1.0 for clause 
 | `scripts/serve.sh` | llama.cpp server, adapter switchable per request |
 | `scripts/eval_gate.py` | CI gate: re-scores committed predictions against `eval/thresholds.json` |
 | `scripts/08_eval_app.py` | End-to-end test on real PDFs (`eval/app_cases.json`), single-pass vs self-correcting |
+| `scripts/09_train_clause_verifier.py` | Train the clause-type checker → `models/clause_verifier.joblib`, report in `eval/clause_verifier_report.json` |
+| `scripts/10_stress_test.py` | Label-free stress test on fresh EDGAR contracts → `results/stress_report.json` |
+| `copilot/verifier.py` | Second opinion on each clause's type: keep, relabel or hide |
+| `copilot/definitions.py` | CUAD's definition of each clause type, used by Q&A |
 | `copilot/` | App: PDF, chunking, extraction, risk rules, hybrid RAG, LangGraph graphs, FastAPI, tracing |
 | `copilot/checks.py`, `copilot/qa.py` | Output checks and repairs; the self-correcting Q&A loop |
-| `tests/` | 37 tests with a fake LLM (no GPU) |
+| `tests/` | 48 tests with a fake LLM (no GPU) |
 | `results/` | All metrics and raw model outputs behind the tables above |
 
 ## Run it
@@ -108,6 +128,7 @@ python scripts/02_explore_cuad.py
 python scripts/03a_split_contracts.py && python scripts/03b_chunk_contracts.py && python scripts/03c_build_sft_dataset.py
 python scripts/05_train_qlora.py
 python scripts/06_score_model.py --name finetuned --adapter models/qwen3-1.7b-cuad-lora
+python scripts/09_train_clause_verifier.py   # clause-type check (CPU, under a minute); the app runs without it
 
 # serving: download the llama.cpp CUDA build (b13559) into tools/llama.cpp, the source into tools/llama.cpp-src
 ./scripts/07_export_gguf.sh
@@ -138,8 +159,10 @@ Tests and the eval gate run without a GPU: `pytest -q && python scripts/eval_gat
 - **Overfitting after half an epoch.** Validation loss was lowest at step 200 of 438 (0.125, vs 0.163 at the end). Training for about 0.5 epoch, or keeping the best checkpoint, should help.
 - **Rare clause types are unreliable.** Six types have fewer than 3 test contracts (e.g. Source Code Escrow, Price Restrictions), so they are not reported separately.
 - **Weak types on the test set.** Uncapped Liability (0 of 19 found), No-Solicit Of Customers (0 of 9) and Post-Termination Services (7 of 37) are mostly missed. The strong types are Governing Law (53 of 55), Anti-Assignment (54 of 68) and Irrevocable Or Perpetual License (15 of 18). The model also invents a few category names that are not in CUAD (e.g. "Best Efforts"); these always count as false positives.
-- **PDF layout.** PDFs are cleaned before analysis: page headers/footers (including a browser's date, URL and page counter) are removed and wrapped lines are re-joined into paragraphs. Quotes are matched ignoring curly vs straight quotes. On the demo contract this raised clause-type coverage from 9 to 10 of 13 and removed all unverified quotes. Scanned PDFs (images, no text layer) are not supported.
+- **PDF layout.** PDFs are cleaned before analysis: page headers/footers (including a browser's date, URL and page counter) are removed; wrapped lines are re-joined into paragraphs, using where each line ends on the page (so ALL-CAPS disclaimers and ragged-right text join too); ligatures are spelled out. Quotes are matched ignoring curly vs straight quotes. On the demo contract this raised clause-type coverage from 9 to 10 of 13 and removed all unverified quotes. Scanned PDFs (images, no text layer) are not supported.
 - **Q&A passages.** Retrieval passages are built from whole sentences (about 1,000 chars, about 200 chars of overlap); short headings stay with the clause below them; the contract's opening passage (parties, date, title) is always included. The Q&A prompt tells the model to use names exactly as written and to say when the retrieved text does not contain the answer. On 8 checked questions over two contracts (parties, governing law, payments, liability cap, termination), all 8 answers were correct, including "not stated" for an addendum without a liability cap.
+- **The Q&A model is small.** Q&A uses the 1.7B base model (adapter off). It still misses some answers worded differently from the question, and it can leave out a third party. The disagreement note and the review queue are the safety net, not a fix. A bigger model, or fine-tuning Q&A on CUAD's questions, is the next step.
+- **The type check hides some real clauses.** It loses about 5% of correct clauses on the test set (24 of 506), e.g. a covenant not to sue in the 2004 licence. Hidden clauses stay visible in the UI.
 - **Label noise.** CUAD labels are not exhaustive within a chunk. Some "false positives" are real clauses the annotators marked elsewhere.
 - **Chunk boundaries.** Clauses longer than the 500-char overlap that straddle a boundary are dropped from the training labels (0.7%). Overlap chunks can start mid-word.
 - **The risk layer is rule-based.** It is explicit and auditable, but not learned. A next step is a small risk classifier trained on lawyer feedback from the review queue.

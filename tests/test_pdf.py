@@ -61,3 +61,19 @@ def test_page_numbers_still_point_at_the_right_page():
     assert doc.page_of(doc.text.find("Milestone Payment")) == 1
     assert doc.page_of(doc.text.find("Royalty Roll-Up")) == 2
     assert doc.page_of(doc.text.find("Licensee shall pay royalties")) == 3
+
+
+def test_layout_joins_capitals_and_keeps_right_aligned_lines_apart():
+    # (text, spans the text column?) as load_pdf reads them from the PDF layout
+    page = [("Exhibit 10.1", False), ("Normal sentence one that is long enough to set the width here.", True),
+            ("9.5. LIMITATION OF LIABILITY. NEITHER PARTY", True), ("WILL BE LIABLE FOR ANY INDIRECT", True),
+            ("OR CONSEQUENTIAL DAMAGES.", False), ("9.6. Insurance.", False)]
+    text = clean_pages([page])[0]
+    assert ("9.5. LIMITATION OF LIABILITY. NEITHER PARTY WILL BE LIABLE FOR ANY INDIRECT "
+            "OR CONSEQUENTIAL DAMAGES.") in text
+    assert text.startswith("Exhibit 10.1\n") and text.endswith("\n9.6. Insurance.")
+
+
+def test_ligatures_are_spelled_out():
+    page = "This Agreement is governed by New York law without regard to conﬂicts of law, eﬀective on notiﬁcation."
+    assert clean_pages([page])[0] == page.replace("ﬂ", "fl").replace("ﬀ", "ff").replace("ﬁ", "fi")

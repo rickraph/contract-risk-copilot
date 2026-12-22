@@ -1,16 +1,18 @@
 {
   "mode": "after",
   "summary": {
-    "expected_clauses_found": "14/14",
-    "forbidden_types_found": 0,
+    "expected_clauses_found": "21/21",
+    "forbidden_types_found": 1,
+    "known_wrong_type_clauses": 0,
+    "hidden_by_type_check": 33,
     "heading_clauses": 0,
     "unverified_quotes": 0,
     "invalid_json_chunks": 0,
-    "questions_correct": "16/17",
-    "citations_right_page": "12/14",
-    "questions_self_corrected": 3,
-    "extract_seconds": 66.4,
-    "qa_seconds": 23.7
+    "questions_correct": "24/24",
+    "citations_right_page": "18/21",
+    "questions_self_corrected": 7,
+    "extract_seconds": 96.9,
+    "qa_seconds": 41.0
   },
   "documents": [
     {
@@ -22,11 +24,60 @@
         "repaired_json_chunks": 0,
         "dropped_headings": 1,
         "snapped_quotes": 0,
-        "clauses": 44,
-        "unverified": 0
+        "hidden_by_type_check": 5,
+        "relabelled_by_type_check": 0,
+        "clauses": 41,
+        "unverified": 0,
+        "hidden": [
+          {
+            "category": "Warranty Duration",
+            "text": "Notwithstanding Section 4.6.2, for a period of 10 years following Installation of a System, Accuray will provide to Customer, without charge, Bug Fixes with respect to any software included in the System.",
+            "page": 9,
+            "char_start": 27220,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.16
+          },
+          {
+            "category": "Warranty Duration",
+            "text": "Notwithstanding Section 4.6.2 and any obligations according to law, for a period of 10 years following Installation of a System, Accuray will provide to Customer, without charge, Safety Updates with respect to any hardware or software included in the System.",
+            "page": 9,
+            "char_start": 28115,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.092
+          },
+          {
+            "category": "Revenue/Profit Sharing",
+            "text": "Distributor shall receive a commission in the amount specified in Exhibit A hereto for any Service Agreement entered into by Accuray with Customer pursuant to Section 4.8.",
+            "page": 12,
+            "char_start": 38136,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.232
+          },
+          {
+            "category": "Termination For Convenience",
+            "text": "If either party commits a material breach of a material provision of this Agreement, if such breach was not excused as a force majeure pursuant to Section 12.12, and if the breaching party has not cured such breach to the other party\u2019s reasonable satisfaction within 30 days after written notice from the other party specifying the nature of such breach, then the other party shall have the right to terminate this Agreement upon delivery of written notice to the breaching Party.",
+            "page": 14,
+            "char_start": 45611,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.026
+          },
+          {
+            "category": "Ip Ownership Assignment",
+            "text": "Accuray shall retain sole ownership of all goodwill associated with the Products, as represented and symbolized by the associated trademarks, and Distributor shall not register any of Accuray\u2019s trademarks in its name.",
+            "page": 17,
+            "char_start": 53088,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.042
+          }
+        ]
       },
-      "extract_seconds": 27.7,
-      "qa_seconds": 7.4,
+      "extract_seconds": 30.6,
+      "qa_seconds": 7.3,
       "expected_clauses": [
         {
           "categories": [
@@ -51,6 +102,7 @@
         }
       ],
       "forbidden_found": [],
+      "wrong_type_found": [],
       "heading_clauses": [],
       "cuad": {
         "lawyer_types": 13,
@@ -58,9 +110,7 @@
         "extra_types": [
           "Exclusivity",
           "Ip Ownership Assignment",
-          "Minimum Commitment",
-          "Revenue/Profit Sharing",
-          "Termination For Convenience"
+          "Minimum Commitment"
         ],
         "missed_types": [
           "Agreement Date",
@@ -73,7 +123,7 @@
           "q": "Who are the parties?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The parties are ACCURAY INCORPORATED and SIEMENS AKTIENGESELLSCHAFT. [p. 1]",
+          "answer": "The parties are Accuray Incorporated and Siemens Aktiengesellschaft. [p. 1]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -86,7 +136,7 @@
           "q": "Which country's law governs this agreement?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The retrieved text states that this agreement is governed by the laws of the Federal Republic of Germany, excluding the CISG and German private international law [p. 19].",
+          "answer": "The retrieved text states that this Agreement is governed by, and construed in accordance with, the laws of the Federal Republic of Germany, excluding the CISG and German private international law [p. 19].",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -99,7 +149,7 @@
           "q": "What is the liability cap?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The liability cap is limited to the aggregate amount of the purchase prices paid by Distributor to Accuray for Products pursuant to this Agreement during the twelve calendar months preceding the date of the notification to the other party of such Claim. [p. 19]",
+          "answer": "The liability cap is limited to the aggregate amount of the purchase prices paid by Distributor to Accuray for Products during the twelve calendar months preceding the notification of a claim. [p. 19]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -110,9 +160,9 @@
         },
         {
           "q": "How can the agreement be terminated?",
-          "correct": false,
-          "cites_right_page": false,
-          "answer": "The agreement can be terminated through breach, bankruptcy, or insolvency of a party, as specified in Section 6.2.1 and 6.3 of the Agreement. Additionally, termination due to force majeure is outlined in Section 12.13. [p. 15]",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The agreement can be terminated by:  \n- A breach of a material provision of the Agreement, if not excused as a force majeure and not cured within 30 days of written notice [p. 14].  \n- A party's bankruptcy, insolvency, or assignment for the benefit of creditors, or a levy or attachment on substantial assets [p. 15].  \n- The other party's termination upon delivery of written notice if the breaching party fails to cure a material breach [p. 14].",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -132,11 +182,33 @@
         "repaired_json_chunks": 0,
         "dropped_headings": 0,
         "snapped_quotes": 1,
-        "clauses": 14,
-        "unverified": 0
+        "hidden_by_type_check": 2,
+        "relabelled_by_type_check": 0,
+        "clauses": 11,
+        "unverified": 0,
+        "hidden": [
+          {
+            "category": "Revenue/Profit Sharing",
+            "text": "Such Additional Milestone Payment shall be made upon the later of (i) [***], and (ii) the [***] Business Day after the date on which Regulatory Approval for each of the SN-gMG Indication and the oMG Indication in the PRC is received (whichever is later).",
+            "page": 3,
+            "char_start": 7530,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.011
+          },
+          {
+            "category": "Revenue/Profit Sharing",
+            "text": "8.4.1 (Royalty Rates) of the License Agreement, as amended by Section 1 of the Addendum No. 2, shall be immediately and automatically, without any further action of the Parties, reinstated on the terms and conditions set forth in the License Agreement (as amended).",
+            "page": 5,
+            "char_start": 8503,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.072
+          }
+        ]
       },
-      "extract_seconds": 7.7,
-      "qa_seconds": 5.5,
+      "extract_seconds": 5.2,
+      "qa_seconds": 5.2,
       "expected_clauses": [
         {
           "categories": [
@@ -161,6 +233,7 @@
         }
       ],
       "forbidden_found": [],
+      "wrong_type_found": [],
       "heading_clauses": [],
       "cuad": null,
       "questions": [
@@ -168,7 +241,7 @@
           "q": "Who are the parties?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The parties are argenx BV (Licensor), Zai Auto Immune (Hong Kong) Limited (Licensee), and Zai Lab Limited (Parent). [p. 1]",
+          "answer": "The parties are Licensor (argenx BV) and Licensee (Zai Auto Immune (Hong Kong) Limited). [p. 1]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -181,7 +254,7 @@
           "q": "Which law governs this addendum?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The law governing this addendum is the laws of the State of New York, United States, excluding any conflicts or choice of law rule or principle [p. 6].",
+          "answer": "The governing law for this addendum is the laws of the State of New York, United States, excluding any conflicts or choice of law rule or principle [p. 6].",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -194,7 +267,7 @@
           "q": "What milestone payment does the licensee have to pay?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The licensee has to make a one-time, non-refundable, non-creditable milestone payment equal to [***] upon achieving the Additional Roll-Up Threshold [p. 5].",
+          "answer": "The licensee has to make a one-time, non-refundable, non-creditable milestone payment upon achieving the Additional Roll-Up Threshold, equal to [***] (the \"Additional Sales Milestone Payment\"). [p. 5]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -207,7 +280,7 @@
           "q": "What is the liability cap?",
           "correct": true,
           "cites_right_page": null,
-          "answer": "The retrieved text does not state...",
+          "answer": "The retrieved text does not state the liability cap.",
           "self_check": {
             "attempts": 2,
             "searches": [
@@ -226,13 +299,179 @@
         "invalid_json_chunks": 0,
         "json_retries": 0,
         "repaired_json_chunks": 0,
-        "dropped_headings": 40,
+        "dropped_headings": 7,
         "snapped_quotes": 0,
-        "clauses": 46,
-        "unverified": 0
+        "hidden_by_type_check": 18,
+        "relabelled_by_type_check": 1,
+        "clauses": 29,
+        "unverified": 0,
+        "hidden": [
+          {
+            "category": "License Grant",
+            "text": "For purposes of clarification, nothing contained in this Agreement shall prevent BioNanomatrix from utilizing any intellectual property of third parties, or any intellectual property developed by BioNanomatrix after the date hereof, relating to [\u2026***\u2026], alone or in combination with the intellectual property rights granted under this Agreement.",
+            "page": 10,
+            "char_start": 9400,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.059
+          },
+          {
+            "category": "Non-Transferable License",
+            "text": "Princeton agrees not to license, assign or otherwise transfer any portion of the Inventions in the Field of Use, except that Princeton retains the rights to use the Inventions for educational and internal research and development activities throughout Princeton, including the right to develop Princeton Improvements to the Inventions and apply for government grants relating thereto.",
+            "page": 10,
+            "char_start": 10196,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.076
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "BioNanomatrix hereby grants, and will cause its Affiliates, licensees and sub-licensees to grant, a limited covenant not to sue under the Princeton Patent Rights to one Princeton designee.",
+            "page": 10,
+            "char_start": 10773,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.078
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "The scope of the covenant not to sue granted under the Princeton Patent Rights shall be limited to the use, manufacture, sell or offer for sale of [\u2026 ***\u2026] machines, parts and accessories, and improvements to any of the preceding, that are covered by a Valid Claim of the Princeton Patent Rights.",
+            "page": 10,
+            "char_start": 10962,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.034
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "The parties agree that the initial Princeton designee shall be the [\u2026***\u2026].",
+            "page": 10,
+            "char_start": 11259,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.003
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "Princeton reserves the right to change the Princeton designee from time to time.",
+            "page": 10,
+            "char_start": 11335,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.006
+          },
+          {
+            "category": "License Grant",
+            "text": "To the extent applicable, such sublicenses shall include all of the rights of and obligations due to Princeton (and, if applicable, to the United States Government) that are contained in this Agreement.",
+            "page": 12,
+            "char_start": 12079,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.084
+          },
+          {
+            "category": "Revenue/Profit Sharing",
+            "text": "If BioNanomatrix, in order to make, use, sell or otherwise dispose of Licensed Products or Services in any jurisdiction, reasonably determines that it must make payments (\"Third Party Payments\") to one or more independent third parties to obtain license or similar rights to make, use, sell or otherwise dispose of Licensed Products or Services in said jurisdiction, BioNanomatrix may reduce the future royalties due Princeton pursuant to Section 6.4 or 6.5 by the amount of [\u2026 ***\u2026].",
+            "page": 14,
+            "char_start": 17763,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.044
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "Furthermore, notwithstanding Section 11.1(c) of this Agreement, the Third-Party Licensee shall not be allowed to join Princeton or BioNanomatrix in any legal action taken against any infringement of the Princeton Patent Rights when the Third-Party Licensee is the infringer or is materially involved in the infringement of the Princeton Patent Rights.",
+            "page": 21,
+            "char_start": 34704,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.026
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "In the event BioNanomatrix request the filing of a temporary restraining order and/or preliminary injunction, Princeton will make commercially reasonable efforts to evaluate such request within twenty (20) days of receipt.",
+            "page": 21,
+            "char_start": 35286,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.002
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "If the infringing activity has not been abated within one hundred (100) days following the date of such request, Princeton shall have the right to",
+            "page": 21,
+            "char_start": 35636,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.002
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "commence suit on its own account; or",
+            "page": 21,
+            "char_start": 35787,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.006
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "refuse to participate in such suit; and Princeton shall give notice of its election in writing to BioNanomatrix by the end of the one-hundredth (100th) day after receiving notice of such request to take legal action from BioNanomatrix.",
+            "page": 21,
+            "char_start": 35829,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.005
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "If and only if Princeton elects not to commence suit for such infringement, BioNanomatrix may thereafter, but shall not be obligated to, bring suit for such infringement if the infringement occurred during a period and in a jurisdiction and in a Field of Use where BioNanomatrix had exclusive rights under this Agreement.",
+            "page": 21,
+            "char_start": 36065,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.014
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "In the event BioNanomatrix elects to bring suit in accordance with this paragraph, the parties also acknowledge and agree that any Third- Party Licensee may also join in such a suit at its own expense, subject to the exception set forth in Section 11.1(b) of this Agreement, if the infringement occurred during a period and in a jurisdiction where the Third-Party Licensee had exclusive rights in the Princeton Patent Rights in other Fields of Use under a License Agreement with Princeton.",
+            "page": 21,
+            "char_start": 36387,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.01
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "Furthermore, in the event BioNanomatrix elects to bring suit in accordance with this paragraph, Princeton may thereafter join such suit at its own expense.",
+            "page": 21,
+            "char_start": 36877,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.003
+          },
+          {
+            "category": "Covenant Not To Sue",
+            "text": "BioNanomatrix shall have the right, but not the obligation, to defend against any claim, complaint, suit, proceeding or cause of action, brought against BioNanomatrix, which claims that use of the Inventions infringes any intellectual property right of any third party.",
+            "page": 23,
+            "char_start": 38625,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.258
+          },
+          {
+            "category": "Cap On Liability",
+            "text": "BioNanomatrix waives any and all other damage claims against Princeton, its trustees, officers, agents and employees.",
+            "page": 23,
+            "char_start": 40600,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.089
+          }
+        ]
       },
-      "extract_seconds": 27.8,
-      "qa_seconds": 7.4,
+      "extract_seconds": 29.2,
+      "qa_seconds": 8.1,
       "expected_clauses": [
         {
           "categories": [
@@ -286,14 +525,15 @@
         }
       ],
       "forbidden_found": [],
+      "wrong_type_found": [],
       "heading_clauses": [],
       "cuad": null,
       "questions": [
         {
           "q": "Who are the parties?",
           "correct": true,
-          "cites_right_page": true,
-          "answer": "The parties are Princeton University and BioNanomatrix LLC. [p. 6]",
+          "cites_right_page": false,
+          "answer": "The parties are Princeton University and Bionanomatrix LLC. [p. 1]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -306,7 +546,7 @@
           "q": "Which law governs this agreement?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The law governing this agreement is the laws of the State of New Jersey, as specified in Excerpt 2 (page 28), [p. 28].",
+          "answer": "The retrieved text states that the agreement is governed by the laws of the State of New Jersey, except for questions affecting the construction and effect of any patent, which are determined by the law of the country in which the patent was granted [p. 15.4]. [p. 28]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -332,7 +572,7 @@
           "q": "Can BioNanomatrix terminate the agreement?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "BioNanomatrix may terminate the agreement upon written notice to Princeton [p. 19] and upon failure to cure a default within 60 days [p. 24].",
+          "answer": "BioNanomatrix may terminate the agreement upon sixty (60) days written notice to Princeton [p. 13.2]. Princeton may terminate the agreement if BioNanomatrix fails to comply with material obligations and the default is not cured within sixty (60) days after notice [p. 13.3]. BioNanomatrix may also terminate the agreement upon two times failure to pay Future Costs in a timely manner. [p. 24]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -345,7 +585,7 @@
           "q": "Can the licensee grant sublicenses?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "Yes, the licensee (BioNanomatrix) can grant sublicenses. Excerpt 1 (page 12) states that Princeton grants the right to grant sublicenses to third parties and affiliates under the licenses granted in Sections 2.1 and 2.2. [p. 12]",
+          "answer": "Yes, the licensee (BioNanomatrix) can grant sublicenses. Excerpt 2 (page 12) states that Princeton grants BioNanomatrix the right to grant sublicenses to third parties and affiliates under the licenses granted in Sections 2.1 and 2.2. [p. 12]",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -358,7 +598,7 @@
           "q": "What is the liability cap?",
           "correct": true,
           "cites_right_page": false,
-          "answer": "The retrieved text does not state the liability cap.",
+          "answer": "The retrieved text does not state the specific liability cap.\n\nReview: the clause extractor tagged this as Cap On Liability: \"In the event it is determined that Princeton has no right or ability to grant to BioNanomatrix an exclusive right and license in the Field of Use under the Princeton Patent Rights, BioNanomatrix\u2019s sole remedy against Princeton is the return by Princeton and any and all consideration, including, but not limited to, Initial Costs, Future Costs and the payments specified ...\" [p. 23]. Check whether it answers the question.",
           "self_check": {
             "attempts": 2,
             "searches": [
@@ -377,13 +617,16 @@
         "invalid_json_chunks": 0,
         "json_retries": 0,
         "repaired_json_chunks": 0,
-        "dropped_headings": 0,
+        "dropped_headings": 1,
         "snapped_quotes": 0,
-        "clauses": 2,
-        "unverified": 0
+        "hidden_by_type_check": 0,
+        "relabelled_by_type_check": 0,
+        "clauses": 1,
+        "unverified": 0,
+        "hidden": []
       },
-      "extract_seconds": 3.2,
-      "qa_seconds": 3.4,
+      "extract_seconds": 3.5,
+      "qa_seconds": 3.9,
       "expected_clauses": [
         {
           "categories": [
@@ -394,6 +637,7 @@
         }
       ],
       "forbidden_found": [],
+      "wrong_type_found": [],
       "heading_clauses": [],
       "cuad": null,
       "questions": [
@@ -401,7 +645,7 @@
           "q": "Which law governs this letter?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The law governing this letter is the laws of the State of New York [p. 11].",
+          "answer": "The retrieved text states that the letter and any claims, controversies, or disputes arising under or related to the letter shall be governed by, and construed in accordance with the laws of the State of New York [p. 3].",
           "self_check": {
             "attempts": 1,
             "searches": [
@@ -427,12 +671,258 @@
           "q": "What is the liability cap?",
           "correct": true,
           "cites_right_page": null,
-          "answer": "The retrieved text does not state...",
+          "answer": "The retrieved text does not state the liability cap.",
           "self_check": {
             "attempts": 2,
             "searches": [
               "What is the liability cap?",
               "liability cap"
+            ],
+            "corrected": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "biodesix_supply",
+      "stats": {
+        "chunks": 35,
+        "invalid_json_chunks": 0,
+        "json_retries": 0,
+        "repaired_json_chunks": 0,
+        "dropped_headings": 1,
+        "snapped_quotes": 0,
+        "hidden_by_type_check": 8,
+        "relabelled_by_type_check": 0,
+        "clauses": 30,
+        "unverified": 0,
+        "hidden": [
+          {
+            "category": "Minimum Commitment",
+            "text": "During the pendency of any Supply Failure caused in whole or in material part by, or within the reasonable control of, Freenome with respect to a particular Collaboration Product, Biodesix shall be relieved from its obligations under this Agreement or the License Agreement to",
+            "page": 10,
+            "char_start": 18297,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.02
+          },
+          {
+            "category": "Audit Rights",
+            "text": "Biodesix\u2019s representatives who are not employees of Biodesix shall be required to sign Freenome\u2019s standard visitor confidentiality agreement prior to being allowed access to the Facility.",
+            "page": 14,
+            "char_start": 29735,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.195
+          },
+          {
+            "category": "Governing Law",
+            "text": "In the event of a conflict between any of the provisions of this Agreement and the Quality Agreement with respect to quality-related activities, including compliance with ISO 13485, the provisions of the Quality Agreement shall govern.",
+            "page": 14,
+            "char_start": 31707,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.046
+          },
+          {
+            "category": "Governing Law",
+            "text": "In the event of a conflict between any of the provisions of this Agreement and the Quality Agreement with respect to any commercial matters, including allocation of risk, liability and financial responsibility, the provisions of this Agreement shall govern.",
+            "page": 14,
+            "char_start": 31944,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.064
+          },
+          {
+            "category": "Cap On Liability",
+            "text": "Other than due to Changes, the Purchase Price of each Collaboration Product may be adjusted no more than [***] to reflect any increase or decrease in Freenome\u2019s out-of-pocket manufacturing costs for such Collaboration Product, provided that (a) in no event would the Purchase Price of the Initial Product increase within [***] of the Effective Date; (b) in no event would the Purchase Price of any Additional Product increase within [***] of such Additional Product being included under this Agreement under section 2.1.2 (Additional Products); and (c) in no event would the Purchase Price of any Collaboration Product increase by more than [***] in any Calendar Year.",
+            "page": 15,
+            "char_start": 36432,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.114
+          },
+          {
+            "category": "Insurance",
+            "text": "EXCEPT AS OTHERWISE EXPRESSLY PROVIDED IN THIS AGREEMENT, NEITHER PARTY MAKES ANY REPRESENTATIONS OR EXTENDS ANY WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED (AND EACH PARTY HEREBY EXPRESSLY DISCLAIMS ANY AND ALL REPRESENTATIONS AND WARRANTIES NOT EXPRESSLY PROVIDED IN THIS AGREEMENT), INCLUDING WITH RESPECT TO ANY PATENTS OR KNOW-HOW, INCLUDING WARRANTIES OF VALIDITY OR ENFORCEABILITY, MERCHANTABILITY, FITNESS FOR A PARTICULAR USE OR PURPOSE, PERFORMANCE, AND NON-INFRINGEMENT OF ANY THIRD PARTY PATENT OR OTHER INTELLECTUAL PROPERTY RIGHT.",
+            "page": 20,
+            "char_start": 48185,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.002
+          },
+          {
+            "category": "Audit Rights",
+            "text": "Without limiting the provisions of section 10.5.1 (Accrued Rights; Remedies), the rights and obligations of the Parties set forth in the following sections and Articles of this Agreement shall survive the expiration or termination of this Agreement, in addition to those other terms and conditions that are expressly stated to survive termination or expiration of this Agreement: Article 1 (to the extent necessary to give effect to the other surviving provisions), subsection 7.7.1 (Records) (for the duration set forth therein), subsection 7.7.2 (Audit Rights) (for the duration set forth therein), section 8.3 (Disclaimer), sections 9.1 (Indemnification by Biodesix) through 9.3 (Procedure), section 9.4 (Insurance) (for the duration set forth therein), section 9.5 (Limitation of Liability), section",
+            "page": 24,
+            "char_start": 59636,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.068
+          },
+          {
+            "category": "Audit Rights",
+            "text": "10.4 (Effects of Termination), this section 10.5 (Surviving Provisions) and Article 11 (Miscellaneous).",
+            "page": 24,
+            "char_start": 60440,
+            "verified": true,
+            "relabelled_from": null,
+            "type_confidence": 0.011
+          }
+        ]
+      },
+      "extract_seconds": 28.4,
+      "qa_seconds": 16.5,
+      "expected_clauses": [
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Freenome Limited",
+          "found": true
+        },
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Biodesix",
+          "found": true
+        },
+        {
+          "categories": [
+            "Effective Date",
+            "Agreement Date"
+          ],
+          "contains": "April 1, 2026",
+          "found": true
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "laws of the State of [***]",
+          "found": true
+        },
+        {
+          "categories": [
+            "Cap On Liability"
+          ],
+          "contains": "WILL BE LIABLE TO THE OTHER PARTY",
+          "found": true
+        },
+        {
+          "categories": [
+            "Insurance"
+          ],
+          "contains": "program of insurance",
+          "found": true
+        },
+        {
+          "categories": [
+            "Audit Rights"
+          ],
+          "contains": "Biodesix's representatives shall be granted access",
+          "found": true
+        }
+      ],
+      "forbidden_found": [
+        "Exclusivity"
+      ],
+      "wrong_type_found": [],
+      "heading_clauses": [],
+      "cuad": null,
+      "questions": [
+        {
+          "q": "Who are the parties?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "Freenome Limited and Biodesix, Inc. [p. 1]",
+          "self_check": {
+            "attempts": 1,
+            "searches": [
+              "Who are the parties?"
+            ],
+            "corrected": false
+          }
+        },
+        {
+          "q": "When is the effective date?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The effective date is April 1, 2026. [p. 1]",
+          "self_check": {
+            "attempts": 1,
+            "searches": [
+              "When is the effective date?"
+            ],
+            "corrected": false
+          }
+        },
+        {
+          "q": "Which law governs this agreement?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The retrieved text states that this agreement is governed by the laws of the State of [***]. [p. 26]",
+          "self_check": {
+            "attempts": 1,
+            "searches": [
+              "Which law governs this agreement?"
+            ],
+            "corrected": false
+          }
+        },
+        {
+          "q": "What is the liability cap?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The liability cap is not explicitly stated in the provided excerpts. The retrieved text does not state the specific limits on liability.\n\nReview: the clause extractor tagged this as Cap On Liability: \"NEITHER FREENOME NOR BIODESIX, NOR ANY OF THEIR RESPECTIVE AFFILIATES, WILL BE LIABLE TO THE OTHER PARTY OR ITS AFFILIATES UNDER OR IN CONNECTION WITH THIS AGREEMENT FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL, PUNITIVE, OR EXEMPLARY DAMAGES, LOST PROFITS OR LOST REVENUES, WHETHER LIABILITY IS ASSERTED IN CONTRACT, TORT (INCLUDING NEGLIGENCE AND STRICT PRODUCT LIABILITY), OR OTHERWISE, AND IRRESPECTIVE OF ...\" [p. 21]. Check whether it answers the question.",
+          "self_check": {
+            "attempts": 2,
+            "searches": [
+              "What is the liability cap?",
+              "cap on liability"
+            ],
+            "corrected": true
+          }
+        },
+        {
+          "q": "How can the agreement be terminated?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The agreement may be terminated in its entirety by a Party for a material breach by the other Party, provided the breaching Party has not cured such breach within [***] days after the date of written notice. If the breach is curable, the cure period is extended by [***] days. Termination becomes effective at the end of the Cure Period unless the breaching Party has cured the breach or there is a good faith diligent effort to cure it. [p. 22]",
+          "self_check": {
+            "attempts": 2,
+            "searches": [
+              "How can the agreement be terminated?",
+              "termination conditions contract agreement"
+            ],
+            "corrected": true
+          }
+        },
+        {
+          "q": "Can Biodesix audit Freenome?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "Biodesix has the right to audit Freenome under Section 7.7.2 (Audit Rights), which states that Biodesix may request an independent auditor to inspect records maintained by Freenome. The audit is conducted at Biodesix's direction, and Biodesix is responsible for the cost. The audit is limited to once per Calendar Year during the Term, and the Auditor must enter into a confidentiality agreement with both parties. The audit results are binding unless there is manifest error. \n\nThe retrieved text does not state whether Freenome is required to permit the audit, but the text explicitly states that Biodesix has the right to audit Freenome.\n\nReview: the clause extractor tagged this as Audit Rights: \"Any agreement with a Permitted Subcontractor entered into after the Effective Date shall be consistent with this Agreement, and shall include audit and inspection rights in favor of Biodesix consistent with the audit and inspection rights included in this Agreement and the Quality Agreement.\" [p. 7]. Check whether it answers the question.",
+          "self_check": {
+            "attempts": 2,
+            "searches": [
+              "Can Biodesix audit Freenome?",
+              "audit rights"
+            ],
+            "corrected": true
+          }
+        },
+        {
+          "q": "What insurance must the parties keep?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The retrieved text does not state the specific requirements for the amount or type of insurance. It mentions that each Party shall maintain a program of insurance at its cost, but it does not specify the amounts, deductibles, or coverage details. The insurance is required for the duration set forth in the agreement.\n\nReview: the clause extractor tagged this as Insurance: \"During the Term and for a period of [***] years thereafter, each Party shall maintain, at its cost, a program of insurance in such amounts, subject to such deductibles and on such terms and covering such risks as are customary for such Party.\" [p. 21]. Check whether it answers the question.",
+          "self_check": {
+            "attempts": 2,
+            "searches": [
+              "What insurance must the parties keep?",
+              "insurance coverage"
             ],
             "corrected": true
           }

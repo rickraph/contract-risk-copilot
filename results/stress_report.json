@@ -1,0 +1,616 @@
+[
+  {
+    "kind": "manufacturing agreement",
+    "company": "evofem_biosciences_inc_evf",
+    "url": null,
+    "pages": 32,
+    "stats": {
+      "chunks": 56,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 0,
+      "snapped_quotes": 0,
+      "hidden_by_type_check": 7,
+      "relabelled_by_type_check": 0,
+      "clauses": 54,
+      "unverified": 0
+    },
+    "clause_types": [
+      "Agreement Date",
+      "Anti-Assignment",
+      "Audit Rights",
+      "Cap On Liability",
+      "Change Of Control",
+      "Document Name",
+      "Effective Date",
+      "Expiration Date",
+      "Governing Law",
+      "Insurance",
+      "Ip Ownership Assignment",
+      "Irrevocable Or Perpetual License",
+      "License Grant",
+      "Minimum Commitment",
+      "Non-Compete",
+      "Notice Period To Terminate Renewal",
+      "Parties",
+      "Post-Termination Services",
+      "Price Restrictions",
+      "Renewal Term",
+      "Rofr/Rofo/Rofn",
+      "Termination For Convenience"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "The parties are Evofem Biosciences, Inc. (Buyer) and Zhaoke (Hong Kong) Ophthalmology Pharmaceutical Limited (Supplier). [p. 1]",
+        "corrected": false,
+        "extracted": [
+          "Evofem Biosciences, Inc.",
+          "Buyer",
+          "Zhaoke (Hong Kong) Ophthalmology Pharmaceutical Limited"
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The retrieved text states that the Agreement and the legal relations between the Parties hereto shall be governed by and construed in accordance with the internal Law of the country of United Kingdom [p. 31].",
+        "corrected": false,
+        "extracted": [
+          "This Agreement and the legal relations between the Parties hereto shall be governed by and construed in accordance with internal Law of the country of United Kingdom without regards to conflicts of la"
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The liability cap is not explicitly stated in the provided excerpts. The retrieved text does not state the maximum amount for recovery or the time limitation for claims.\n\nReview: the clause extractor tagged this as Cap On Liability: \"Notwithstanding the foregoing, it is understood and agreed that Supplier shall not be liable for Losses to the extent such Losses are caused solely by (x) the negligence, recklessness, willful misconduct, or breach of any of the terms of this Agreement by Buyer or its Affiliates or agents, and (y) the storage, handling or use of the Product by Buyer, ...\" [p. 23]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "Notwithstanding the foregoing, it is understood and agreed that Supplier shall not be liable for Losses to the extent such Losses are caused solely by (x) the negligence, recklessness, willful miscond",
+          "Notwithstanding the foregoing, it is understood and agreed that Buyer shall not be liable for Losses to the extent such Losses are caused by the negligence, recklessness, willful misconduct or breach ",
+          "Except as provided in the last sentence of this section 9.6, IN NO EVENT SHALL EITHER PARTY, ITS AFFILIATES OR ITS OR THEIR OFFICERS, DIRECTORS, EMPLOYEES, OR AGENTS BE LIABLE FOR CONSEQUENTIAL, INDIR"
+        ]
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "The retrieved text does not state whether either party can terminate the agreement for convenience.\n\nReview: the clause extractor tagged this as Termination For Convenience: \"Supplier may terminate this Agreement immediately by providing written notice to Buyer: (a) If Buyer breaches any material term of this Agreement and, if curable, Buyer fails to correct such breach within sixty (60) days after receiving written notice of such breach from Supplier.\" [p. 28]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "Supplier may terminate this Agreement immediately by providing written notice to Buyer:\n\n(a) If Buyer breaches any material term of this Agreement and, if curable, Buyer fails to correct such breach w"
+        ]
+      }
+    ],
+    "flags": [
+      "Parties answer leaves out extracted part(ies): ['Zhaoke (Guangzhou) Ophthalmology Pharmaceutical Co. Ltd.']",
+      "'Can either party terminate the agreement for convenience?': extractor found Termination For Convenience but Q&A says it is not stated (the extractor's clause is shown for review)"
+    ],
+    "unverified": [],
+    "seconds": 63.3
+  },
+  {
+    "kind": "license agreement",
+    "company": "merus_n_v_mrus_cik_00016",
+    "url": null,
+    "pages": 109,
+    "stats": {
+      "chunks": 82,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 0,
+      "snapped_quotes": 2,
+      "hidden_by_type_check": 28,
+      "relabelled_by_type_check": 1,
+      "clauses": 64,
+      "unverified": 1
+    },
+    "clause_types": [
+      "Affiliate License-Licensee",
+      "Agreement Date",
+      "Anti-Assignment",
+      "Audit Rights",
+      "Cap On Liability",
+      "Document Name",
+      "Effective Date",
+      "Exclusivity",
+      "Expiration Date",
+      "Governing Law",
+      "Insurance",
+      "Ip Ownership Assignment",
+      "Irrevocable Or Perpetual License",
+      "License Grant",
+      "Non-Compete",
+      "Non-Transferable License",
+      "Parties",
+      "Post-Termination Services",
+      "Revenue/Profit Sharing",
+      "Termination For Convenience",
+      "Third Party Beneficiary",
+      "Volume Restriction"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "Merus N.V. and Partner Therapeutics, Inc. [p. 4].",
+        "corrected": false,
+        "extracted": [
+          "Merus N.V.",
+          "Merus",
+          "Partner Therapeutics, Inc."
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The governing law of this agreement is the laws of the State of New York [p. 90].",
+        "corrected": false,
+        "extracted": [
+          "This Agreement shall be governed in all respects by the laws of the State of New York, excluding the United Nations Convention on Contracts for the International Sale of Goods (CISG) and without regar"
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The liability cap is not explicitly stated in the provided excerpts. The retrieved text does not state the specific limits on liability.\n\nReview: the clause extractor tagged this as Cap On Liability: \"EXCEPT WITH RESPECT TO EACH PARTY\u2019S INDEMNIFICATION OBLIGATIONS UNDER SECTION 10.1 OR SECTION 10.2, AS APPLICABLE, AND WITH RESPECT TO ANY BREACH OF CONFIDENTIALITY AND NON-USE OBLIGATIONS UNDER ARTICLE 8, IN NO EVENT SHALL EITHER PARTY OR ANY OF ITS AFFILIATES BE LIABLE TO THE OTHER PARTY OR ANY OF ITS AFFILIATES FOR SPECIAL, INDIRECT, INCIDENTAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, ...\" [p. 76]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "EXCEPT WITH RESPECT TO EACH PARTY\u2019S INDEMNIFICATION OBLIGATIONS UNDER SECTION 10.1 OR SECTION 10.2, AS APPLICABLE, AND WITH RESPECT TO ANY BREACH OF CONFIDENTIALITY AND NON-USE OBLIGATIONS UNDER ARTIC"
+        ]
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "The retrieved text states that termination for convenience is allowed, as stated in Excerpt 1 (page 78): \"At any time [*] Company shall continue to conduct its Development and Commercialization of the Licensed Product(s) at the same level that Company was conducting such activities at the time of delivery of such notice of termination and in any event in accordance with Section 5.9; and (b) for the remaining three (3) month-period there after until the effective date of termination, use diligent efforts to effect an orderly transition of Company\u2019s rights and obligations with respect to the Licensed Products in accordance with Section 11.8.3(c).\"\n\nThus, the answer is: Yes, either party can terminate the agreement for convenience. [p. 78]\n\nCheck: these words were not found in the sources above: \"thus\".",
+        "corrected": true,
+        "extracted": [
+          "If Company fails to achieve more than [*] Merus may terminate this License Agreement in its entirety immediately upon written notice to Company."
+        ]
+      }
+    ],
+    "flags": [
+      "1 quote(s) not found in the PDF",
+      "type check hid 28/92 clauses (unusual document?)",
+      "'Can either party terminate the agreement for convenience?': answer still has unsupported words after self-correction",
+      "'Can either party terminate the agreement for convenience?': extractor found Termination For Convenience but Q&A says it is not stated"
+    ],
+    "unverified": [
+      {
+        "category": "Audit Rights",
+        "text": "Without limiting the foregoing, each sublicense shall contain at least the following terms and conditions: (d) providing that Merus shall have the right to audit the books and records of each such Sublicensee in accordance with this License Agreement;"
+      }
+    ],
+    "seconds": 95.6
+  },
+  {
+    "kind": "supply agreement",
+    "company": "newamsterdam_pharma_co_n_v",
+    "url": null,
+    "pages": 43,
+    "stats": {
+      "chunks": 42,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 0,
+      "snapped_quotes": 2,
+      "hidden_by_type_check": 5,
+      "relabelled_by_type_check": 0,
+      "clauses": 31,
+      "unverified": 0
+    },
+    "clause_types": [
+      "Anti-Assignment",
+      "Audit Rights",
+      "Cap On Liability",
+      "Document Name",
+      "Effective Date",
+      "Exclusivity",
+      "Governing Law",
+      "Insurance",
+      "License Grant",
+      "Minimum Commitment",
+      "Non-Transferable License",
+      "Parties",
+      "Termination For Convenience",
+      "Volume Restriction"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "The parties are NEWAMSTERDAM PHARMA B.V. and A. MENARINI INTERNATIONAL LICENSING S.A. [p. 2].",
+        "corrected": false,
+        "extracted": [
+          "NEWAMSTERDAM PHARMA B.V.",
+          "A. MENARINI INTERNATIONAL LICENSING S.A.",
+          "Supplier"
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The retrieved text does not state which specific law governs this agreement. It mentions that the Supply Agreement shall be governed by and construed in accordance with the laws of [***], excluding any conflicts or choice of law rule or principle that might otherwise refer construction or interpretation of this Supply Agreement to the substantive law of another jurisdiction. [p. 32]\n\nReview: the clause extractor tagged this as Governing Law: \"This Supply Agreement shall be governed by and construed in accordance with the laws of [***], excluding any conflicts or choice of law rule or principle that might otherwise refer construction or interpretation of this Supply Agreement to the substantive law of another jurisdiction.\" [p. 32]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "This Supply Agreement shall be governed by and construed in accordance with the laws of [***], excluding any conflicts or choice of law rule or principle that might otherwise refer construction or int"
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The liability cap is not explicitly stated in the provided excerpts. The retrieved text does not state the specific liability cap.\n\nReview: the clause extractor tagged this as Cap On Liability: \"TO THE EXTENT PERMITTED BY LAW, NOTWITHSTANDING ANY OTHER PROVISION CONTAINED HEREIN, UNLESS RESULTING FROM [***], NOTWITHSTANDING ANY OTHER PROVISION CONTAINED HEREIN, NO LIMITATION OF LIABILITY SHALL APPLY WITH RESPECT TO ANY LIABILITY WHICH MAY NOT BE LIMITED OR EXCLUDED BY LAW.\" [p. 26]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "TO THE EXTENT PERMITTED BY LAW, NOTWITHSTANDING ANY OTHER PROVISION CONTAINED HEREIN, UNLESS RESULTING FROM [***], NOTWITHSTANDING ANY OTHER PROVISION CONTAINED HEREIN, NO LIMITATION OF LIABILITY SHAL"
+        ]
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "Yes, either party can terminate the agreement for convenience. The Supplier has the right to terminate the Supply Agreement at its sole discretion upon one hundred twenty (120) days\u2019 written notice to Purchaser, provided the effective date of termination is after the earlier of (a) completion of the Manufacturing Transfer and (b) two (2) years after initiation of the Manufacturing Transfer pursuant to Clause 10.1.18. [p. 28]",
+        "corrected": false,
+        "extracted": [
+          "Supplier shall have the right to terminate this Supply Agreement at its sole discretion upon one hundred twenty (120) days\u2019 written notice to Purchaser; provided that the effective date of termination",
+          "Any Party shall have the right to terminate this Supply Agreement upon written notice to the other Party if a Force Majeure is ongoing for six (6) months or longer."
+        ]
+      }
+    ],
+    "flags": [
+      "'Which law governs this agreement?': extractor found Governing Law but Q&A says it is not stated (the extractor's clause is shown for review)"
+    ],
+    "unverified": [],
+    "seconds": 42.2
+  },
+  {
+    "kind": "services agreement",
+    "company": "polomar_health_services_inc",
+    "url": null,
+    "pages": 14,
+    "stats": {
+      "chunks": 21,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 0,
+      "snapped_quotes": 1,
+      "hidden_by_type_check": 9,
+      "relabelled_by_type_check": 0,
+      "clauses": 22,
+      "unverified": 0
+    },
+    "clause_types": [
+      "Anti-Assignment",
+      "Audit Rights",
+      "Effective Date",
+      "Expiration Date",
+      "Governing Law",
+      "No-Solicit Of Employees",
+      "Non-Compete",
+      "Notice Period To Terminate Renewal",
+      "Parties",
+      "Renewal Term",
+      "Termination For Convenience"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "The parties are CareValidate Incorporated and Polomar Health Services, Inc. [p. 1].",
+        "corrected": false,
+        "extracted": [
+          "CareValidate Incorporated",
+          "Customer",
+          "Polomar Health Services, Inc."
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The law governing this agreement is the laws of the state of Florida [p. 6].",
+        "corrected": false,
+        "extracted": [
+          "This Services Agreement shall be interpreted and construed under, and the rights of the Parties will be governed by, the laws of the state of Florida, without regard to choice or conflicts of law prin"
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The retrieved text does not state the specific liability cap.",
+        "corrected": true,
+        "extracted": []
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "The retrieved text does not state whether either party can terminate the agreement for convenience.\n\nReview: the clause extractor tagged this as Termination For Convenience: \"Either party may terminate this Services Agreement without cause upon 90 days\u2019 advance written notification.\" [p. 3]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "Either party may terminate this Services Agreement without cause upon 90 days\u2019 advance written notification."
+        ]
+      }
+    ],
+    "flags": [
+      "Parties answer leaves out extracted part(ies): ['Polomar Specialty Pharmacy, LLC']",
+      "'Can either party terminate the agreement for convenience?': extractor found Termination For Convenience but Q&A says it is not stated (the extractor's clause is shown for review)"
+    ],
+    "unverified": [],
+    "seconds": 23.5
+  },
+  {
+    "kind": "distribution agreement",
+    "company": "prospect_floating_rate_alter",
+    "url": null,
+    "pages": 34,
+    "stats": {
+      "chunks": 21,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 0,
+      "snapped_quotes": 0,
+      "hidden_by_type_check": 1,
+      "relabelled_by_type_check": 0,
+      "clauses": 37,
+      "unverified": 1
+    },
+    "clause_types": [
+      "Agreement Date",
+      "Cap On Liability",
+      "Document Name",
+      "Effective Date",
+      "Expiration Date",
+      "Governing Law",
+      "Insurance",
+      "Parties",
+      "Renewal Term",
+      "Termination For Convenience"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "The parties are Prospect Floating Rate and Alternative Income Fund, Inc. (the Fund), Prospect Capital Management L.P. (the Advisor), and Ultimus Fund Distributors, LLC (Distributor). [p. 1]",
+        "corrected": false,
+        "extracted": [
+          "Prospect Floating Rate and Alternative Income Fund, Inc.",
+          "the \"Fund\"",
+          "Prospect Capital Management L.P."
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The retrieved text states that the Agreement shall be construed in accordance with the laws of the state of New York and the applicable provisions of the 1940 Act [p. 31]. Additionally, it specifies that the 1940 Act's provisions shall control if there is a conflict between the laws of New York and the 1940 Act [p. 33]. Therefore, the governing law is the laws of the state of New York and the 1940 Act.",
+        "corrected": false,
+        "extracted": [
+          "This Agreement shall be construed in accordance with the laws of the state of New York and the applicable provisions of the 1940 Act."
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The liability cap is limited to the total compensation received by Distributor under this Agreement during the most recent rolling 12-month period or, if the Agreement is in effect for less than a year at the time of liability, then the most recent one-month period annualized. This limitation applies regardless of the cause of action or legal theory asserted [p. 13].",
+        "corrected": false,
+        "extracted": [
+          "To the maximum extent permitted by law, the Fund agrees to limit Distributor\u2019s liability for the Fund\u2019s Losses (as defined below) to an amount that shall not exceed the total compensation received by ",
+          "In no event shall Distributor be liable for trading losses, lost revenues, special, incidental, punitive, indirect, consequential or exemplary damages or lost profits, whether or not such damages were"
+        ]
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "The retrieved text does not state whether either party can terminate the agreement for convenience.\n\nReview: the clause extractor tagged this as Termination For Convenience: \"Either the Fund or Distributor may at any time terminate this Agreement on sixty (60) days\u2019 written notice delivered or mailed by registered mail, postage prepaid, to the other party.\" [p. 9]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "Either the Fund or Distributor may at any time terminate this Agreement on sixty (60) days\u2019 written notice delivered or mailed by registered mail, postage prepaid, to the other party."
+        ]
+      }
+    ],
+    "flags": [
+      "1 quote(s) not found in the PDF",
+      "Parties answer leaves out extracted part(ies): ['LLC, its']",
+      "'Can either party terminate the agreement for convenience?': extractor found Termination For Convenience but Q&A says it is not stated (the extractor's clause is shown for review)"
+    ],
+    "unverified": [
+      {
+        "category": "Parties",
+        "text": "the \"Distributor\""
+      }
+    ],
+    "seconds": 24.0
+  },
+  {
+    "kind": "consulting agreement",
+    "company": "ridgepost_capital_inc_rpc",
+    "url": null,
+    "pages": 32,
+    "stats": {
+      "chunks": 24,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 1,
+      "snapped_quotes": 0,
+      "hidden_by_type_check": 4,
+      "relabelled_by_type_check": 0,
+      "clauses": 17,
+      "unverified": 0
+    },
+    "clause_types": [
+      "Anti-Assignment",
+      "Effective Date",
+      "Expiration Date",
+      "Governing Law",
+      "Parties",
+      "Post-Termination Services",
+      "Termination For Convenience"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "The parties are Mark Hood (\"Executive\") and Ridgepost Capital, LLC. [p. 1]",
+        "corrected": false,
+        "extracted": [
+          "Mark Hood (\"Executive\") and Ridgepost Capital, LLC (the \"Company\" and, together with Executive, the \"Parties\").",
+          "Company",
+          "Mark Hood"
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The retrieved text states that the Consulting Agreement is governed by Section 14 of the Employment Agreement regarding \"Governing Law\" and Section 18 of the Employment Agreement regarding \"Arbitration\" [p. 30]. Therefore, the governing law is as specified in the Employment Agreement.",
+        "corrected": true,
+        "extracted": [
+          "This Consulting Agreement shall be governed by and construed (both as to validity and performance) and enforced in accordance with Section 14 of the Employment Agreement regarding \"Governing Law\" and "
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The retrieved text does not state the liability cap.",
+        "corrected": true,
+        "extracted": []
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "The retrieved text does not state whether either party can terminate the agreement for convenience.\n\nReview: the clause extractor tagged this as Termination For Convenience: \"Consultant may terminate this Consulting Agreement at any time for any reason effective upon not less than thirty (30) days\u2019 prior written notice to the Company in accordance with Section 13.\" [p. 22]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "Consultant may terminate this Consulting Agreement at any time for any reason effective upon not less than thirty (30) days\u2019 prior written notice to the Company in accordance with Section 13."
+        ]
+      }
+    ],
+    "flags": [
+      "Parties answer leaves out extracted part(ies): ['Mark Hood (\"Executive\") and Ridgepost Capital, LLC (the \"Company\" and, together with Executive, the \"Parties\").']",
+      "'Can either party terminate the agreement for convenience?': extractor found Termination For Convenience but Q&A says it is not stated (the extractor's clause is shown for review)"
+    ],
+    "unverified": [],
+    "seconds": 24.1
+  },
+  {
+    "kind": "collaboration agreement",
+    "company": "tlgy_acquisition_corp_tlguf",
+    "url": null,
+    "pages": 16,
+    "stats": {
+      "chunks": 25,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 0,
+      "snapped_quotes": 3,
+      "hidden_by_type_check": 3,
+      "relabelled_by_type_check": 0,
+      "clauses": 29,
+      "unverified": 0
+    },
+    "clause_types": [
+      "Agreement Date",
+      "Anti-Assignment",
+      "Cap On Liability",
+      "Change Of Control",
+      "Document Name",
+      "Effective Date",
+      "Exclusivity",
+      "Expiration Date",
+      "Governing Law",
+      "Non-Compete",
+      "Notice Period To Terminate Renewal",
+      "Parties",
+      "Renewal Term",
+      "Rofr/Rofo/Rofn",
+      "Termination For Convenience"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "The parties are Ethena Foundation, Ethena OpCo, Pubco, and Opco [p. 1].",
+        "corrected": false,
+        "extracted": [
+          "ETHENA FOUNDATION",
+          "ETHENA OPCO LTD",
+          "STABLECOINX INC."
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The retrieved text states that the Agreement is governed by, and construed in accordance with, the laws of the State of Delaware [p. 13].",
+        "corrected": false,
+        "extracted": [
+          "This Agreement, and all claims or causes of action based upon, arising out of, or related to this Agreement shall be governed by, and construed in accordance with, the laws of the State of Delaware, w"
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The liability cap is not explicitly stated in the provided excerpts. The retrieved text does not state the specific liability cap.\n\nReview: the clause extractor tagged this as Cap On Liability: \"IN NO EVENT WILL ANY PARTY OR ANY OF ITS AFFILIATES, REPRESENTATIVES, LICENSORS, SUPPLIERS OR USERS BE LIABLE TO THE ANY OTHER PARTY OR TO ANY THIRD PARTY FOR ANY CONSEQUENTIAL, INCIDENTAL, INDIRECT, EXEMPLARY, SPECIAL OR PUNITIVE DAMAGES (INCLUDING BUT NOT LIMITED TO LOST PROFITS, REVENUE, GOODWILL OR SAVINGS, LOSS OF OR INABILITY TO USE, DELAY, DOWNTIME OR BUSINESS INTERRUPTION, ...\" [p. 9]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "IN NO EVENT WILL ANY PARTY OR ANY OF ITS AFFILIATES, REPRESENTATIVES, LICENSORS, SUPPLIERS OR USERS BE LIABLE TO THE ANY OTHER PARTY OR TO ANY THIRD PARTY FOR ANY CONSEQUENTIAL, INCIDENTAL, INDIRECT, "
+        ]
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "The retrieved text does not state whether either party can terminate the agreement for convenience.\n\nReview: the clause extractor tagged this as Termination For Convenience: \"Either Party may terminate this Agreement upon written notice if the other Party\" [p. 12]. Check whether it answers the question.",
+        "corrected": true,
+        "extracted": [
+          "Either Party may terminate this Agreement upon written notice if the other Party"
+        ]
+      }
+    ],
+    "flags": [
+      "'Can either party terminate the agreement for convenience?': extractor found Termination For Convenience but Q&A says it is not stated (the extractor's clause is shown for review)"
+    ],
+    "unverified": [],
+    "seconds": 33.8
+  },
+  {
+    "kind": "lease agreement",
+    "company": "vision_marine_technologies_inc",
+    "url": null,
+    "pages": 90,
+    "stats": {
+      "chunks": 37,
+      "invalid_json_chunks": 0,
+      "json_retries": 0,
+      "repaired_json_chunks": 0,
+      "dropped_headings": 0,
+      "snapped_quotes": 0,
+      "hidden_by_type_check": 12,
+      "relabelled_by_type_check": 1,
+      "clauses": 40,
+      "unverified": 0
+    },
+    "clause_types": [
+      "Agreement Date",
+      "Anti-Assignment",
+      "Document Name",
+      "Effective Date",
+      "Governing Law",
+      "Insurance",
+      "Notice Period To Terminate Renewal",
+      "Parties",
+      "Renewal Term",
+      "Rofr/Rofo/Rofn"
+    ],
+    "probes": [
+      {
+        "q": "Who are the parties?",
+        "answer": "The parties are NVPB MARINA HOLDINGS, LLC, 300 US 1 HOLDINGS, LLC, NVFL HOLDINGS, LLC, NVFL 1440 HOLDINGS, LLC, PALM CITY MARINE, LLC, and 1925 HOLIDAY HOLDINGS, LLC (Optionors), and VISION MARINE TECHNOLOGIES INC. (Optionee). [p. 1]",
+        "corrected": false,
+        "extracted": [
+          "NVPB MARINA HOLDINGS, LLC",
+          "300 US 1 HOLDINGS, LLC",
+          "NVFL HOLDINGS, LLC"
+        ]
+      },
+      {
+        "q": "Which law governs this agreement?",
+        "answer": "The retrieved text states that the Agreement will be construed under and in accordance with the laws of the State of Florida [p. 5].",
+        "corrected": false,
+        "extracted": [
+          "This Agreement will be construed under and in accordance with the laws of the State of Florida.",
+          "This lease will be governed by and construed in accordance with the laws of the state of Florida."
+        ]
+      },
+      {
+        "q": "What is the liability cap?",
+        "answer": "The liability cap is not explicitly stated in the excerpts. The retrieved text does not state the maximum amount for recovery or the time limitation for the counterparty to bring claims.",
+        "corrected": true,
+        "extracted": []
+      },
+      {
+        "q": "Can either party terminate the agreement for convenience?",
+        "answer": "The retrieved text does not state whether either party can terminate the agreement for convenience.",
+        "corrected": true,
+        "extracted": []
+      }
+    ],
+    "flags": [
+      "Parties answer leaves out extracted part(ies): ['Jeff Garcia and Roger Moore, as sellers, have entered into a certain Equity Purchase Agreement dated as of even date herewith (the \"Equity Purchase Agreement\") with Optionee, as buyer, whereby Optionee will acquire all of the issued and outstanding capital stock of Nautical Ventures Group Inc., a Florida corporation (\"NV Group\").']"
+    ],
+    "unverified": [],
+    "seconds": 64.6
+  }
+]

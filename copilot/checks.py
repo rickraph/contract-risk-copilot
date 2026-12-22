@@ -23,8 +23,16 @@ SHORT_ANSWER_TYPES = {"Parties", "Document Name", "Agreement Date", "Effective D
 MIN_CLAUSE_WORDS = 6
 
 
+GENERIC_PARTY = {"party", "parties", "the parties", "each party", "either party"}
+
+
 def is_heading(category: str, text: str) -> bool:
-    return category not in SHORT_ANSWER_TYPES and len(text.split()) < MIN_CLAUSE_WORDS
+    """A heading or a stray fragment rather than a clause. Names, dates and titles may be short,
+    but they contain a capital letter or a digit, so "or", "means" and "and/or" are fragments;
+    "Party" / "Parties" is the generic word, not a party's name."""
+    if category in SHORT_ANSWER_TYPES:
+        return not re.search(r"[A-Z0-9]", text) or text.strip(" .,;:\"'()\u201c\u201d").lower() in GENERIC_PARTY
+    return len(text.split()) < MIN_CLAUSE_WORDS
 
 
 # ---------- snapping a near-miss quote to the real contract text ----------
@@ -56,7 +64,24 @@ def snap_to_source(passage: str, text: str, start: int, end: int) -> tuple[int, 
             score = SequenceMatcher(None, " ".join(chunk[span[0]:span[1]].split()).lower(), target.lower()).ratio()
             if score >= best_score:
                 best, best_score = span, score
+    if best is None:   # the changed word is among the first or last words: anchor on the other end only
+        n, slack = len(target), max(10, len(target) // 6)
+        spans = [(h.start(), e) for h in re.finditer(head, chunk, re.I)
+                 for e in _word_edges(chunk, h.start() + n - slack, h.start() + n + slack, ends=True)]
+        spans += [(b, t.end()) for t in re.finditer(tail, chunk, re.I)
+                  for b in _word_edges(chunk, t.end() - n - slack, t.end() - n + slack, ends=False)]
+        for span in spans:
+            score = SequenceMatcher(None, " ".join(chunk[span[0]:span[1]].split()).lower(), target.lower()).ratio()
+            if score >= best_score:
+                best, best_score = span, score
     return (start + best[0], start + best[1]) if best else None
+
+
+def _word_edges(text: str, lo: int, hi: int, ends: bool) -> list[int]:
+    """Positions in [lo, hi) where a word ends (ends=True) or starts."""
+    lo, hi = max(0, lo), min(len(text), hi)
+    edges = [m.end() if ends else m.start() for m in re.finditer(r"\S+", text)]
+    return [p for p in edges if lo <= p < hi or (ends and p == hi)]
 
 
 def _snap_short(words: list[str], text: str, start: int, end: int) -> tuple[int, int] | None:
@@ -152,3 +177,31 @@ def fix_citations(answer: str, passages: list[dict]) -> tuple[str, bool]:
         if page is not None:
             fixed = f"{fixed} [p. {page}]"
     return fixed, fixed != answer.strip()
+
+
+# ---------- filling in dates the model missed ----------
+
+_MONTH = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+DATE = (rf"(?:{_MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+\d{{4}}"                       # April 1, 2026
+        rf"|\d{{1,2}}(?:st|nd|rd|th)?\s+(?:day\s+of\s+)?{_MONTH},?\s+\d{{4}}"      # 7th day of January, 2004
+        rf"|\d{{1,2}}/\d{{1,2}}/\d{{2,4}})")                                          # 4/28/2017
+# How contracts state their dates in the opening paragraph.
+DATE_RULES = [
+    ("Effective Date", re.compile(rf"effective\s+(?:as\s+of|on)\s+(?:the\s+)?({DATE})", re.I)),
+    ("Effective Date", re.compile(rf"({DATE})\s*\(?\s*(?:the\s+)?[\"\u201c]?Effective Date", re.I)),
+    ("Agreement Date", re.compile(rf"(?:entered\s+into|made|executed|dated)\s+(?:and\s+entered\s+into\s+)?"
+                                  rf"(?:as\s+of|on|this)\s+(?:the\s+)?({DATE})", re.I)),
+]
+OPENING_CHARS = 6000     # dates are stated in the preamble, near the start
+
+
+def find_dates(text: str, start: int = 0) -> dict[str, tuple[int, int]]:
+    """{'Agreement Date' | 'Effective Date': (start, end)} for dates stated in the preamble,
+    found by the wording contracts use. Searches from `start` (the preamble) onward."""
+    window = text[start:start + OPENING_CHARS]
+    found = {}
+    for category, rule in DATE_RULES:
+        m = rule.search(window)
+        if m and category not in found:
+            found[category] = (start + m.start(1), start + m.end(1))
+    return found

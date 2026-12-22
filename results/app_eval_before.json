@@ -1,16 +1,18 @@
 {
   "mode": "before",
   "summary": {
-    "expected_clauses_found": "13/14",
+    "expected_clauses_found": "21/21",
     "forbidden_types_found": 1,
-    "heading_clauses": 20,
-    "unverified_quotes": 1,
+    "known_wrong_type_clauses": 5,
+    "hidden_by_type_check": 0,
+    "heading_clauses": 10,
+    "unverified_quotes": 0,
     "invalid_json_chunks": 0,
-    "questions_correct": "16/17",
-    "citations_right_page": "7/14",
+    "questions_correct": "23/24",
+    "citations_right_page": "7/21",
     "questions_self_corrected": 0,
-    "extract_seconds": 70.9,
-    "qa_seconds": 22.7
+    "extract_seconds": 95.6,
+    "qa_seconds": 28.9
   },
   "documents": [
     {
@@ -22,11 +24,14 @@
         "repaired_json_chunks": 0,
         "dropped_headings": 0,
         "snapped_quotes": 0,
+        "hidden_by_type_check": 0,
+        "relabelled_by_type_check": 0,
         "clauses": 47,
-        "unverified": 0
+        "unverified": 0,
+        "hidden": []
       },
-      "extract_seconds": 30.2,
-      "qa_seconds": 7.8,
+      "extract_seconds": 29.3,
+      "qa_seconds": 6.9,
       "expected_clauses": [
         {
           "categories": [
@@ -51,6 +56,7 @@
         }
       ],
       "forbidden_found": [],
+      "wrong_type_found": [],
       "heading_clauses": [
         {
           "category": "Non-Compete",
@@ -93,14 +99,14 @@
           "q": "What is the liability cap?",
           "correct": true,
           "cites_right_page": true,
-          "answer": "The liability cap is limited to the aggregate amount of the purchase prices paid by Distributor to Accuray for Products pursuant to this Agreement during the twelve calendar months preceding the date of the notification to the other party of such Claim. [p. 19]",
+          "answer": "The liability cap is limited to the aggregate amount of the purchase prices paid by Distributor to Accuray for Products pursuant to this Agreement during the twelve calendar months preceding the date of the notification to the other party of such Claim less any amounts paid or payable in [p. 19].",
           "self_check": null
         },
         {
           "q": "How can the agreement be terminated?",
-          "correct": false,
-          "cites_right_page": false,
-          "answer": "The agreement can be terminated through breach, bankruptcy, or insolvency of a party, as specified in Section 6.2.1 and 6.3 of the Agreement. Additionally, termination due to force majeure is outlined in Section 12.13.",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The agreement can be terminated by:  \n- A breach of a material provision, if not excused as a force majeure and not cured within 30 days of written notice [p. 14].  \n- Bankruptcy or insolvency of a party, with notice [p. 15].  \n- A termination for convenience upon delivery of written notice [p. 14].",
           "self_check": null
         }
       ]
@@ -114,18 +120,21 @@
         "repaired_json_chunks": 0,
         "dropped_headings": 0,
         "snapped_quotes": 0,
-        "clauses": 14,
-        "unverified": 1
+        "hidden_by_type_check": 0,
+        "relabelled_by_type_check": 0,
+        "clauses": 13,
+        "unverified": 0,
+        "hidden": []
       },
-      "extract_seconds": 7.8,
-      "qa_seconds": 4.2,
+      "extract_seconds": 5.3,
+      "qa_seconds": 3.7,
       "expected_clauses": [
         {
           "categories": [
             "Parties"
           ],
           "contains": "argenx BV",
-          "found": false
+          "found": true
         },
         {
           "categories": [
@@ -143,14 +152,15 @@
         }
       ],
       "forbidden_found": [],
+      "wrong_type_found": [],
       "heading_clauses": [],
       "cuad": null,
       "questions": [
         {
           "q": "Who are the parties?",
-          "correct": true,
+          "correct": false,
           "cites_right_page": false,
-          "answer": "The parties are argenx BV (Licensor), Zai Auto Immune (Hong Kong) Limited (Licensee), and Zai Lab Limited (Parent).",
+          "answer": "The parties are Licensor and Licensee.",
           "self_check": null
         },
         {
@@ -163,8 +173,8 @@
         {
           "q": "What milestone payment does the licensee have to pay?",
           "correct": true,
-          "cites_right_page": true,
-          "answer": "The licensee has to make a one-time, non-refundable, non-creditable milestone payment equal to [***] upon achieving the Additional Roll-Up Threshold [p. 5].",
+          "cites_right_page": false,
+          "answer": "The licensee shall make a one-time, non-refundable, non-creditable milestone payment upon achieving the Additional Roll-Up Threshold, equal to [***] (the \"Additional Sales Milestone Payment\").",
           "self_check": null
         },
         {
@@ -185,11 +195,14 @@
         "repaired_json_chunks": 0,
         "dropped_headings": 0,
         "snapped_quotes": 0,
-        "clauses": 64,
-        "unverified": 0
+        "hidden_by_type_check": 0,
+        "relabelled_by_type_check": 0,
+        "clauses": 54,
+        "unverified": 0,
+        "hidden": []
       },
-      "extract_seconds": 28.8,
-      "qa_seconds": 8.3,
+      "extract_seconds": 29.4,
+      "qa_seconds": 7.7,
       "expected_clauses": [
         {
           "categories": [
@@ -242,85 +255,38 @@
           "found": true
         }
       ],
-      "forbidden_found": [
-        "Non-Compete"
+      "forbidden_found": [],
+      "wrong_type_found": [
+        "Covenant Not To Sue: infringing activity has not been abated"
       ],
       "heading_clauses": [
         {
           "category": "License Grant",
-          "text": "4"
-        },
-        {
-          "category": "License Grant",
           "text": "Grant of License"
-        },
-        {
-          "category": "License Grant",
-          "text": "2.1"
-        },
-        {
-          "category": "License Grant",
-          "text": "2.2"
-        },
-        {
-          "category": "License Grant",
-          "text": "Limitation"
-        },
-        {
-          "category": "License Grant",
-          "text": "2.3"
-        },
-        {
-          "category": "Non-Compete",
-          "text": "2.3"
-        },
-        {
-          "category": "License Grant",
-          "text": "Covenant not to Sue"
-        },
-        {
-          "category": "Non-Compete",
-          "text": "Covenant not to Sue"
-        },
-        {
-          "category": "License Grant",
-          "text": "2.4"
-        },
-        {
-          "category": "License Grant",
-          "text": "Notice Provision"
-        },
-        {
-          "category": "Affiliate License-Licensee",
-          "text": "Notice"
-        },
-        {
-          "category": "Affiliate License-Licensee",
-          "text": "3.1"
         },
         {
           "category": "Affiliate License-Licensee",
           "text": "Sublicense Grant"
         },
         {
-          "category": "Affiliate License-Licensee",
-          "text": "3.2"
+          "category": "Affiliate License-Licensor",
+          "text": "Sublicense Grant"
         },
         {
-          "category": "Affiliate License-Licensee",
-          "text": "3.3"
+          "category": "Unlimited/All-You-Can-Eat-License",
+          "text": "Sublicense Grant"
         },
         {
-          "category": "Affiliate License-Licensee",
-          "text": "Continuation of Sublicenses"
+          "category": "Irrevocable Or Perpetual License",
+          "text": "Sublicense Grant"
+        },
+        {
+          "category": "Post-Termination Services",
+          "text": "Sublicense Grant"
         },
         {
           "category": "Audit Rights",
           "text": "Books and Records; Audits"
-        },
-        {
-          "category": "Audit Rights",
-          "text": "6.11"
         }
       ],
       "cuad": null,
@@ -335,8 +301,8 @@
         {
           "q": "Which law governs this agreement?",
           "correct": true,
-          "cites_right_page": true,
-          "answer": "The retrieved text states that the Agreement shall be construed, governed, interpreted and applied in accordance with the laws of the State of New Jersey, without giving effect to its choice of law provisions [p. 28].",
+          "cites_right_page": false,
+          "answer": "The retrieved text states that the Agreement shall be construed, governed, interpreted and applied in accordance with the laws of the State of New Jersey, without giving effect to its choice of law provisions [p. 6].",
           "self_check": null
         },
         {
@@ -350,7 +316,7 @@
           "q": "Can BioNanomatrix terminate the agreement?",
           "correct": true,
           "cites_right_page": false,
-          "answer": "BioNanomatrix may terminate the agreement under the following conditions:  \n- Termination by BioNanomatrix: Upon sixty (60) days written notice to Princeton [p. 24, 13.2].  \n- Termination by Princeton: If BioNanomatrix fails to comply with material obligations, Princeton may give written notice to cure the default. If the default is not cured within sixty (60) days, Princeton may terminate the agreement [p. 24, 13.3].  \n- Termination by Princeton: After two notifications of failure to pay bills in a timely manner, Princeton may terminate the agreement upon written notice [p. 4, 9.5].",
+          "answer": "BioNanomatrix may terminate the agreement under the following conditions:  \n- Termination by BioNanomatrix: Upon sixty (60) days written notice to Princeton [p. 24, 13.2].  \n- Termination by Princeton: If BioNanomatrix fails to comply with material obligations, Princeton may give written notice to BioNanomatrix to cure the default. If the default is not cured within sixty (60) days, Princeton may terminate the agreement [p. 24, 13.3].  \n- Termination by Princeton: After two notifications of failure to pay Future Costs, Princeton may terminate the agreement upon written notice [p. 19, 9.5].",
           "self_check": null
         },
         {
@@ -378,10 +344,13 @@
         "repaired_json_chunks": 0,
         "dropped_headings": 0,
         "snapped_quotes": 0,
+        "hidden_by_type_check": 0,
+        "relabelled_by_type_check": 0,
         "clauses": 2,
-        "unverified": 0
+        "unverified": 0,
+        "hidden": []
       },
-      "extract_seconds": 4.1,
+      "extract_seconds": 3.3,
       "qa_seconds": 2.4,
       "expected_clauses": [
         {
@@ -393,7 +362,13 @@
         }
       ],
       "forbidden_found": [],
-      "heading_clauses": [],
+      "wrong_type_found": [],
+      "heading_clauses": [
+        {
+          "category": "Effective Date",
+          "text": "with effect from and including the date hereof"
+        }
+      ],
       "cuad": null,
       "questions": [
         {
@@ -415,6 +390,143 @@
           "correct": true,
           "cites_right_page": null,
           "answer": "The retrieved text does not state the liability cap.",
+          "self_check": null
+        }
+      ]
+    },
+    {
+      "id": "biodesix_supply",
+      "stats": {
+        "chunks": 35,
+        "invalid_json_chunks": 0,
+        "json_retries": 0,
+        "repaired_json_chunks": 0,
+        "dropped_headings": 0,
+        "snapped_quotes": 0,
+        "hidden_by_type_check": 0,
+        "relabelled_by_type_check": 0,
+        "clauses": 39,
+        "unverified": 0,
+        "hidden": []
+      },
+      "extract_seconds": 28.3,
+      "qa_seconds": 8.2,
+      "expected_clauses": [
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Freenome Limited",
+          "found": true
+        },
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Biodesix",
+          "found": true
+        },
+        {
+          "categories": [
+            "Effective Date",
+            "Agreement Date"
+          ],
+          "contains": "April 1, 2026",
+          "found": true
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "laws of the State of [***]",
+          "found": true
+        },
+        {
+          "categories": [
+            "Cap On Liability"
+          ],
+          "contains": "WILL BE LIABLE TO THE OTHER PARTY",
+          "found": true
+        },
+        {
+          "categories": [
+            "Insurance"
+          ],
+          "contains": "program of insurance",
+          "found": true
+        },
+        {
+          "categories": [
+            "Audit Rights"
+          ],
+          "contains": "Biodesix's representatives shall be granted access",
+          "found": true
+        }
+      ],
+      "forbidden_found": [
+        "Exclusivity"
+      ],
+      "wrong_type_found": [
+        "Governing Law: Quality Agreement",
+        "Governing Law: Quality Agreement",
+        "Insurance: DISCLAIMS",
+        "Cap On Liability: Purchase Price"
+      ],
+      "heading_clauses": [
+        {
+          "category": "Cap On Liability",
+          "text": "11.1.1."
+        }
+      ],
+      "cuad": null,
+      "questions": [
+        {
+          "q": "Who are the parties?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The parties are Freenome and Biodesix.",
+          "self_check": null
+        },
+        {
+          "q": "When is the effective date?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The effective date is April 1, 2026. [p. 2]",
+          "self_check": null
+        },
+        {
+          "q": "Which law governs this agreement?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The retrieved text states that this agreement is governed by the laws of the State of [***] [p. 14].",
+          "self_check": null
+        },
+        {
+          "q": "What is the liability cap?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The liability cap is not specified in the provided excerpts. The retrieved text does not state the liability cap.",
+          "self_check": null
+        },
+        {
+          "q": "How can the agreement be terminated?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The agreement can be terminated in several ways:  \n1. **Termination for Material Breach**: If a Party breaches the Agreement materialously and fails to cure the breach within the Cure Period, the other Party may terminate the Agreement.  \n2. **Termination for Bankruptcy**: If either Party files a petition for bankruptcy or commences a proceeding under any bankruptcy or insolvency law and does not resolve it within the specified period, the other Party may treat the Agreement as terminated.  \n3. **Termination for Convenience**: If a Party fails to cure a curable breach within the Cure Period, the Agreement may be terminated.",
+          "self_check": null
+        },
+        {
+          "q": "Can Biodesix audit Freenome?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "Biodesix may audit Freenome under the terms of the agreement, including conducting audits of Freenome's records and facilities, subject to the conditions specified in the agreement. The audit rights are outlined in Excerpt 1 and Excerpt 3, with limitations on frequency and scope. The audit may be conducted at Biodesix's request, provided it meets the requirements of the agreement.",
+          "self_check": null
+        },
+        {
+          "q": "What insurance must the parties keep?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The parties must maintain a program of insurance during the Term and for a period of [***] years thereafter, at their cost, covering risks customary for such parties, subject to deductibles [p. 21].",
           "self_check": null
         }
       ]
