@@ -34,6 +34,25 @@ If you compress to 4-bit, merge the adapter first: putting an adapter on an alre
 
 **End-to-end demo** (32-page distributor agreement from the test split): 37 chunks analysed in 50 s; 94 clauses found, 90 of them verified verbatim in the PDF; 9 of the 13 clause types the lawyers labelled were found. Cited Q&A answered governing law (p. 19), the liability cap (p. 18) and termination (p. 15) correctly. The report is in `results/demo/accuray_report.json`.
 
+**Self-correction on real PDFs.** Four SEC-filed documents (the distributor agreement above, a 2026 licence addendum, a 2004 university licence with a 5-page table of contents, and a letter that is not a full contract) with 14 expected clauses and 17 questions whose answers were written by reading each document (`eval/app_cases.json`, run with `scripts/08_eval_app.py --mode both`):
+
+| | Single pass | Self-correcting |
+|---|---|---|
+| Expected clauses found (verified quote) | 13/14 | **14/14** |
+| Clause types that are not in the contract | 1 | **0** |
+| Headings / table-of-contents lines returned as clauses | 20 | **0** |
+| Unverified quotes | 1 | **0** |
+| Questions answered correctly | 16/17 | 16/17 |
+| Answers citing the right page | 7/14 | **12/14** |
+| Time: extraction / 17 questions | 71 s / 23 s | 66 s / 24 s |
+
+What corrects itself, and how it is checked without trusting the model:
+
+- **Extraction:** invalid JSON is asked again at a low temperature; a "clause" under 6 words is dropped unless it is a name, date or title (in CUAD, 0-6% of lawyer answers for the other types are that short); a quote that is not word for word in the contract is snapped to the real text when it is at least 85% similar (e.g. "agenx BV" → "argenx BV").
+- **Q&A, a LangGraph loop:** `retrieve → answer → check`. If the answer says it found nothing, or names something that appears in none of its sources, the model rewrites the search and picks relevant clause types from those the extractor found; their passages are added and it answers again (at most 2 more rounds; it stops early if a search would repeat). Citations to pages that were not among the sources are removed, and an uncited answer gets the page of its best-matching source.
+
+On CUAD's own text the heading filter changes almost nothing (test F1 52.27% → 52.23%; validation 54.6% → 55.0%); it matters on real PDFs. The one remaining wrong answer (termination of the distributor agreement: cites p. 15 and omits the 30-day cure period) is supported by its sources, just incomplete. Checks like these cannot catch that. That is what the human review queue is for.
+
 ## How it works
 
 ```
@@ -45,8 +64,9 @@ PDF ─► text + page map ─► 3,000-char chunks (500 overlap)
           LangGraph:  extract ─► assess_risk ─► needs a human? ─► review queue ─► report
                               │
 Question ─► hybrid retrieval: bge-small vectors (pgvector) + BM25 ─► RRF ─► cross-encoder rerank
+          + the preamble passage (parties) + passages of the matching extracted clauses
                               ▼  same server, adapter OFF (plain Qwen3)
-                    answer with [p. N] citations
+                    answer with [p. N] citations ─► check against sources ─► rewrite search and retry if unsupported
 All model calls ─► OpenTelemetry ─► Arize Phoenix (prompts, outputs, latency, token counts)
 ```
 
@@ -68,8 +88,10 @@ One model sits in GPU memory. Each request picks the LoRA scale: 1.0 for clause 
 | `scripts/07_export_gguf.sh` | Adapter → GGUF, merged model → Q4_K_M |
 | `scripts/serve.sh` | llama.cpp server, adapter switchable per request |
 | `scripts/eval_gate.py` | CI gate: re-scores committed predictions against `eval/thresholds.json` |
-| `copilot/` | App: PDF, chunking, extraction, risk rules, hybrid RAG, LangGraph graph, FastAPI, tracing |
-| `tests/` | 16 tests with a fake LLM (no GPU) |
+| `scripts/08_eval_app.py` | End-to-end test on real PDFs (`eval/app_cases.json`), single-pass vs self-correcting |
+| `copilot/` | App: PDF, chunking, extraction, risk rules, hybrid RAG, LangGraph graphs, FastAPI, tracing |
+| `copilot/checks.py`, `copilot/qa.py` | Output checks and repairs; the self-correcting Q&A loop |
+| `tests/` | 37 tests with a fake LLM (no GPU) |
 | `results/` | All metrics and raw model outputs behind the tables above |
 
 ## Run it

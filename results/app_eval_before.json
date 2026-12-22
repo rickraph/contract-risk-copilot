@@ -1,0 +1,423 @@
+{
+  "mode": "before",
+  "summary": {
+    "expected_clauses_found": "13/14",
+    "forbidden_types_found": 1,
+    "heading_clauses": 20,
+    "unverified_quotes": 1,
+    "invalid_json_chunks": 0,
+    "questions_correct": "16/17",
+    "citations_right_page": "7/14",
+    "questions_self_corrected": 0,
+    "extract_seconds": 70.9,
+    "qa_seconds": 22.7
+  },
+  "documents": [
+    {
+      "id": "accuray",
+      "stats": {
+        "chunks": 38,
+        "invalid_json_chunks": 0,
+        "json_retries": 0,
+        "repaired_json_chunks": 0,
+        "dropped_headings": 0,
+        "snapped_quotes": 0,
+        "clauses": 47,
+        "unverified": 0
+      },
+      "extract_seconds": 30.2,
+      "qa_seconds": 7.8,
+      "expected_clauses": [
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Accuray",
+          "found": true
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "Federal Republic of Germany",
+          "found": true
+        },
+        {
+          "categories": [
+            "Cap On Liability"
+          ],
+          "contains": "twelve calendar months",
+          "found": true
+        }
+      ],
+      "forbidden_found": [],
+      "heading_clauses": [
+        {
+          "category": "Non-Compete",
+          "text": "\"Multiple LINAC or Multi-Modality Purchase\""
+        }
+      ],
+      "cuad": {
+        "lawyer_types": 13,
+        "found": 10,
+        "extra_types": [
+          "Exclusivity",
+          "Ip Ownership Assignment",
+          "Minimum Commitment",
+          "Non-Compete",
+          "Revenue/Profit Sharing",
+          "Termination For Convenience"
+        ],
+        "missed_types": [
+          "Agreement Date",
+          "Document Name",
+          "Uncapped Liability"
+        ]
+      },
+      "questions": [
+        {
+          "q": "Who are the parties?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The parties are ACCURAY INCORPORATED and SIEMENS AKTIENGESELLSCHAFT.",
+          "self_check": null
+        },
+        {
+          "q": "Which country's law governs this agreement?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The retrieved text states that this agreement is governed by the laws of the Federal Republic of Germany, excluding the CISG and German private international law [p. 19].",
+          "self_check": null
+        },
+        {
+          "q": "What is the liability cap?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The liability cap is limited to the aggregate amount of the purchase prices paid by Distributor to Accuray for Products pursuant to this Agreement during the twelve calendar months preceding the date of the notification to the other party of such Claim. [p. 19]",
+          "self_check": null
+        },
+        {
+          "q": "How can the agreement be terminated?",
+          "correct": false,
+          "cites_right_page": false,
+          "answer": "The agreement can be terminated through breach, bankruptcy, or insolvency of a party, as specified in Section 6.2.1 and 6.3 of the Agreement. Additionally, termination due to force majeure is outlined in Section 12.13.",
+          "self_check": null
+        }
+      ]
+    },
+    {
+      "id": "zai_addendum",
+      "stats": {
+        "chunks": 7,
+        "invalid_json_chunks": 0,
+        "json_retries": 0,
+        "repaired_json_chunks": 0,
+        "dropped_headings": 0,
+        "snapped_quotes": 0,
+        "clauses": 14,
+        "unverified": 1
+      },
+      "extract_seconds": 7.8,
+      "qa_seconds": 4.2,
+      "expected_clauses": [
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "argenx BV",
+          "found": false
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "State of New York",
+          "found": true
+        },
+        {
+          "categories": [
+            "Revenue/Profit Sharing"
+          ],
+          "contains": "Additional Milestone Payment",
+          "found": true
+        }
+      ],
+      "forbidden_found": [],
+      "heading_clauses": [],
+      "cuad": null,
+      "questions": [
+        {
+          "q": "Who are the parties?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The parties are argenx BV (Licensor), Zai Auto Immune (Hong Kong) Limited (Licensee), and Zai Lab Limited (Parent).",
+          "self_check": null
+        },
+        {
+          "q": "Which law governs this addendum?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The law governing this addendum is the laws of the State of New York, United States, excluding any conflicts or choice of law rule or principle [p. 6].",
+          "self_check": null
+        },
+        {
+          "q": "What milestone payment does the licensee have to pay?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The licensee has to make a one-time, non-refundable, non-creditable milestone payment equal to [***] upon achieving the Additional Roll-Up Threshold [p. 5].",
+          "self_check": null
+        },
+        {
+          "q": "What is the liability cap?",
+          "correct": true,
+          "cites_right_page": null,
+          "answer": "The retrieved text does not state the liability cap.",
+          "self_check": null
+        }
+      ]
+    },
+    {
+      "id": "princeton_license",
+      "stats": {
+        "chunks": 25,
+        "invalid_json_chunks": 0,
+        "json_retries": 0,
+        "repaired_json_chunks": 0,
+        "dropped_headings": 0,
+        "snapped_quotes": 0,
+        "clauses": 64,
+        "unverified": 0
+      },
+      "extract_seconds": 28.8,
+      "qa_seconds": 8.3,
+      "expected_clauses": [
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "Princeton",
+          "found": true
+        },
+        {
+          "categories": [
+            "Parties"
+          ],
+          "contains": "BioNanomatrix",
+          "found": true
+        },
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "State of New Jersey",
+          "found": true
+        },
+        {
+          "categories": [
+            "License Grant"
+          ],
+          "contains": "exclusive right and license",
+          "found": true
+        },
+        {
+          "categories": [
+            "Joint Ip Ownership",
+            "Ip Ownership Assignment"
+          ],
+          "contains": "owned jointly",
+          "found": true
+        },
+        {
+          "categories": [
+            "Termination For Convenience"
+          ],
+          "contains": "sixty (60) days",
+          "found": true
+        },
+        {
+          "categories": [
+            "Audit Rights"
+          ],
+          "contains": "independent certified public accounting firm",
+          "found": true
+        }
+      ],
+      "forbidden_found": [
+        "Non-Compete"
+      ],
+      "heading_clauses": [
+        {
+          "category": "License Grant",
+          "text": "4"
+        },
+        {
+          "category": "License Grant",
+          "text": "Grant of License"
+        },
+        {
+          "category": "License Grant",
+          "text": "2.1"
+        },
+        {
+          "category": "License Grant",
+          "text": "2.2"
+        },
+        {
+          "category": "License Grant",
+          "text": "Limitation"
+        },
+        {
+          "category": "License Grant",
+          "text": "2.3"
+        },
+        {
+          "category": "Non-Compete",
+          "text": "2.3"
+        },
+        {
+          "category": "License Grant",
+          "text": "Covenant not to Sue"
+        },
+        {
+          "category": "Non-Compete",
+          "text": "Covenant not to Sue"
+        },
+        {
+          "category": "License Grant",
+          "text": "2.4"
+        },
+        {
+          "category": "License Grant",
+          "text": "Notice Provision"
+        },
+        {
+          "category": "Affiliate License-Licensee",
+          "text": "Notice"
+        },
+        {
+          "category": "Affiliate License-Licensee",
+          "text": "3.1"
+        },
+        {
+          "category": "Affiliate License-Licensee",
+          "text": "Sublicense Grant"
+        },
+        {
+          "category": "Affiliate License-Licensee",
+          "text": "3.2"
+        },
+        {
+          "category": "Affiliate License-Licensee",
+          "text": "3.3"
+        },
+        {
+          "category": "Affiliate License-Licensee",
+          "text": "Continuation of Sublicenses"
+        },
+        {
+          "category": "Audit Rights",
+          "text": "Books and Records; Audits"
+        },
+        {
+          "category": "Audit Rights",
+          "text": "6.11"
+        }
+      ],
+      "cuad": null,
+      "questions": [
+        {
+          "q": "Who are the parties?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The parties are Princeton University and BioNanomatrix LLC.",
+          "self_check": null
+        },
+        {
+          "q": "Which law governs this agreement?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The retrieved text states that the Agreement shall be construed, governed, interpreted and applied in accordance with the laws of the State of New Jersey, without giving effect to its choice of law provisions [p. 28].",
+          "self_check": null
+        },
+        {
+          "q": "Who owns improvements made by BioNanomatrix?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "BioNanomatrix Improvements shall be owned by BioNanomatrix [p. 12].",
+          "self_check": null
+        },
+        {
+          "q": "Can BioNanomatrix terminate the agreement?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "BioNanomatrix may terminate the agreement under the following conditions:  \n- Termination by BioNanomatrix: Upon sixty (60) days written notice to Princeton [p. 24, 13.2].  \n- Termination by Princeton: If BioNanomatrix fails to comply with material obligations, Princeton may give written notice to cure the default. If the default is not cured within sixty (60) days, Princeton may terminate the agreement [p. 24, 13.3].  \n- Termination by Princeton: After two notifications of failure to pay bills in a timely manner, Princeton may terminate the agreement upon written notice [p. 4, 9.5].",
+          "self_check": null
+        },
+        {
+          "q": "Can the licensee grant sublicenses?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "Yes, the licensee (BioNanomatrix) can grant sublicenses. Excerpt 1 (page 12) states that Princeton grants the right to grant sublicenses to third parties and affiliates under the licenses granted in Sections 2.1 and 2.2.",
+          "self_check": null
+        },
+        {
+          "q": "What is the liability cap?",
+          "correct": true,
+          "cites_right_page": false,
+          "answer": "The liability cap is not explicitly stated in the provided excerpts. The retrieved text does not state the liability cap.",
+          "self_check": null
+        }
+      ]
+    },
+    {
+      "id": "honda_letter",
+      "stats": {
+        "chunks": 6,
+        "invalid_json_chunks": 0,
+        "json_retries": 0,
+        "repaired_json_chunks": 0,
+        "dropped_headings": 0,
+        "snapped_quotes": 0,
+        "clauses": 2,
+        "unverified": 0
+      },
+      "extract_seconds": 4.1,
+      "qa_seconds": 2.4,
+      "expected_clauses": [
+        {
+          "categories": [
+            "Governing Law"
+          ],
+          "contains": "STATE OF NEW YORK",
+          "found": true
+        }
+      ],
+      "forbidden_found": [],
+      "heading_clauses": [],
+      "cuad": null,
+      "questions": [
+        {
+          "q": "Which law governs this letter?",
+          "correct": true,
+          "cites_right_page": true,
+          "answer": "The law governing this letter is the laws of the State of New York [p. 11].",
+          "self_check": null
+        },
+        {
+          "q": "Which agreement does this letter supplement?",
+          "correct": true,
+          "cites_right_page": null,
+          "answer": "The letter supplements the Distribution Agreement.",
+          "self_check": null
+        },
+        {
+          "q": "What is the liability cap?",
+          "correct": true,
+          "cites_right_page": null,
+          "answer": "The retrieved text does not state the liability cap.",
+          "self_check": null
+        }
+      ]
+    }
+  ]
+}

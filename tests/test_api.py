@@ -14,7 +14,7 @@ def fake_embed(texts):
 def test_analyze_then_ask(monkeypatch):
     monkeypatch.setattr(rag, "embed", fake_embed)
     monkeypatch.setattr(rag.ContractIndex, "retrieve",
-                        lambda self, q, k=4, candidates=20, rerank=True: self.passages[:k])
+                        lambda self, q, k=4, candidates=20, rerank=True, preamble="detect": self.passages[:k])
     api.app.state.llm = FakeLLM()
     api.app.state.store = rag.MemoryStore()
     client = TestClient(api.app)

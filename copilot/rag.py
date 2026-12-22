@@ -166,16 +166,57 @@ def passage_bounds(text: str, size: int = 1000, overlap: int = 200) -> list[tupl
 
 
 # ---------------- index ----------------
+PREAMBLE = re.compile(r"\b(by and between|entered into|is made|are made|made and entered)\b", re.I)
+
+
 class ContractIndex:
     def __init__(self, doc_id: str, doc: Document, store, size: int = 1000, overlap: int = 200):
         self.doc_id = doc_id
-        self.passages = [{"text": doc.text[s:e], "page": doc.page_of(s)}
+        self.passages = [{"text": doc.text[s:e], "page": doc.page_of(s), "start": s, "end": e}
                          for s, e in passage_bounds(doc.text, size=size, overlap=overlap)]
         self.store = store
         self.bm25 = BM25Okapi([_tokens(p["text"]) for p in self.passages])
         store.add(doc_id, self.passages, embed([p["text"] for p in self.passages]))
+        self.preamble = self._find_preamble()
+        self.clause_passages: dict[str, list[int]] = {}
 
-    def retrieve(self, question: str, k: int = 4, candidates: int = 20, rerank: bool = True) -> list[dict]:
+    def _find_preamble(self) -> int:
+        """Index of the passage that introduces the parties ("... is entered into by and
+        between A and B"). It usually follows the title, cover notes and a table of contents,
+        so look through the first 40% of the contract; fall back to the first passage."""
+        for i, p in enumerate(self.passages[: max(1, int(len(self.passages) * 0.4))]):
+            if PREAMBLE.search(p["text"]):
+                return i
+        return 0
+
+    def set_clauses(self, clauses) -> None:
+        """Remember which passages hold the clauses the extractor found, by clause type."""
+        self.clause_passages = {}
+        for c in clauses:
+            if c.char_start is None:
+                continue
+            for i, p in enumerate(self.passages):
+                if p["start"] <= c.char_start < p["end"]:
+                    self.clause_passages.setdefault(c.category, [])
+                    if i not in self.clause_passages[c.category]:
+                        self.clause_passages[c.category].append(i)
+                    break
+
+    def clause_types(self) -> list[str]:
+        return sorted(self.clause_passages)
+
+    def passages_for(self, categories: list[str], per_type: int = 2) -> list[dict]:
+        out = []
+        for cat in categories:
+            out += [self.passages[i] for i in self.clause_passages.get(cat, [])[:per_type]]
+        return out
+
+    def retrieve(self, question: str, k: int = 4, candidates: int = 20, rerank: bool = True,
+                 preamble: str = "detect") -> list[dict]:
+        """Hybrid search, then always add the opening passage that names the parties, the date
+        and the document, because it rarely uses the words people ask with ("Who are the
+        parties?") and so ranks low. preamble="first" uses the very first passage instead
+        (the behaviour before preamble detection)."""
         qvec = embed([QUERY_PREFIX + question])[0]
         dense = self.store.search(self.doc_id, qvec, candidates)
         sparse = list(np.argsort(-self.bm25.get_scores(_tokens(question)))[:candidates])
@@ -189,9 +230,8 @@ class ContractIndex:
         if rerank and top:
             scores = _reranker().predict([(question, self.passages[i]["text"]) for i in top])
             top = [i for _, i in sorted(zip(scores, top), reverse=True)]
-        # The opening passage names the parties, the date and the document, but rarely uses the
-        # words people ask with ("Who are the parties?"), so it ranks low. Always include it.
         chosen = top[:k]
-        if self.passages and 0 not in chosen:
-            chosen.append(0)
+        opening = self.preamble if preamble == "detect" else 0
+        if self.passages and opening not in chosen:
+            chosen.append(opening)
         return [self.passages[i] for i in chosen]

@@ -77,7 +77,11 @@ document.getElementById('ask').onsubmit = async e => {
   const r = await fetch('/ask', { method: 'POST', headers: {'Content-Type': 'application/json'},
                                   body: JSON.stringify({ doc_id: docId, question: document.getElementById('q').value }) });
   const a = await r.json();
-  out.innerHTML = `<div class="card"><p>${esc(a.answer)}</p>` +
+  const sc = a.self_check;
+  const note = sc && sc.corrected
+    ? `<p class="muted">Self-check: the first answer was not supported by its sources, so it searched again (${sc.attempts} attempts; last search: "${esc(sc.searches[sc.searches.length - 1])}").</p>`
+    : '';
+  out.innerHTML = `<div class="card"><p style="white-space: pre-line">${esc(a.answer)}</p>${note}` +
     a.sources.map(s => `<blockquote class="muted">p. ${s.page}: ${esc(s.text.slice(0, 300))}…</blockquote>`).join('') + '</div>';
 };
 </script>

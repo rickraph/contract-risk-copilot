@@ -9,7 +9,7 @@ class FakeLLM:
     def __init__(self):
         self.calls = []
 
-    def chat(self, messages, adapter_scale=1.0, max_tokens=1024):
+    def chat(self, messages, adapter_scale=1.0, max_tokens=1024, temperature=0.0):
         self.calls.append(adapter_scale)
         text = messages[-1]["content"]
         if adapter_scale == 0.0:                       # Q&A mode

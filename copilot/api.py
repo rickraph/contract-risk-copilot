@@ -3,7 +3,7 @@
   GET  /          minimal web page (upload a contract, see flags, ask questions)
   GET  /health    is the model server up? which vector store?
   POST /analyze   upload a PDF or .txt -> clauses, risk flags, page citations
-  POST /ask       {"doc_id", "question"} -> answer with page citations
+  POST /ask       {"doc_id", "question"} -> answer with page citations (self-correcting, see qa.py)
   GET  /review    the human-review queue
 """
 import uuid
@@ -17,7 +17,7 @@ from . import tracing
 from .graph import build_graph
 from .llm import LLM
 from .pdf import load_pdf, load_text
-from .prompts import qa_messages
+from .qa import answer_question
 from .rag import ContractIndex, make_store
 
 tracing.setup()
@@ -67,7 +67,9 @@ async def analyze(file: UploadFile):
         state = build_graph(app.state.llm, app.state.review_queue).invoke({"doc": doc})
         doc_id = uuid.uuid4().hex[:12]
         with tracing.span("index", kind="RETRIEVER"):
-            app.state.indexes[doc_id] = ContractIndex(doc_id, doc, store())
+            index = ContractIndex(doc_id, doc, store())
+            index.set_clauses(state["clauses"])          # lets Q&A use the extracted clauses
+            app.state.indexes[doc_id] = index
     return {"doc_id": doc_id, **state["report"]}
 
 
@@ -76,10 +78,7 @@ def ask(q: Question):
     index = app.state.indexes.get(q.doc_id)
     if index is None:
         raise HTTPException(404, "Unknown doc_id. Analyze the contract first.")
-    with tracing.span("ask", question=q.question):
-        passages = index.retrieve(q.question)
-        answer = app.state.llm.chat(qa_messages(q.question, passages), adapter_scale=0.0, max_tokens=512)
-    return {"answer": answer.strip(), "sources": passages}
+    return answer_question(app.state.llm, index, q.question)
 
 
 @app.get("/review")

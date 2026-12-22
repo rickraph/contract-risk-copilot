@@ -18,10 +18,11 @@ class LLM:
         self.url = url.rstrip("/")
         self.client = httpx.Client(timeout=timeout)
 
-    def chat(self, messages: list[dict], adapter_scale: float = 1.0, max_tokens: int = 1024) -> str:
+    def chat(self, messages: list[dict], adapter_scale: float = 1.0, max_tokens: int = 1024,
+             temperature: float = 0.0) -> str:
         body = {
             "messages": messages,
-            "temperature": 0,
+            "temperature": temperature,
             "max_tokens": max_tokens,
             "chat_template_kwargs": {"enable_thinking": False},
             "lora": [{"id": 0, "scale": adapter_scale}],
